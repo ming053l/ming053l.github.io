@@ -68,10 +68,10 @@ In my free time, I enjoy traveling ✈️, capturing moments through photography
 <div class="paper-box-image">
 <div class="pv" data-pv>
 <video id="forceedit-home-preview" width="854" height="570" muted loop playsinline preload="none" aria-label="ForceEdit multi-turn portrait comparisons across five curated scenes (Tram 30-turn, Street Dusk, Crosswalk, Wooden Cafe, and Vinyl Shop), comparing ForceEdit against Vanilla, Source conditioning, Emu Edit, VAE-LFA, FreqEdit, and ConsLoRA">
-<source src="images/web/forceedit-preview.mp4?v=4" type="video/mp4"/>
+<source src="images/web/forceedit-preview.mp4?v=5" type="video/mp4"/>
 <a href="https://ming053l.github.io/ForceEdit/">View ForceEdit</a>
 </video>
-<picture><img class="pv-poster" src="images/web/forceedit-preview.webp?v=4" width="854" height="570" alt="" decoding="async" fetchpriority="high"/></picture>
+<picture><img class="pv-poster" src="images/web/forceedit-preview.webp?v=5" width="854" height="570" alt="" decoding="async" fetchpriority="high"/></picture>
 </div>
 <script>/* top preview: start the lite file buffering while the page is still parsing; same rules as previews.js, which later upgrades it to the full file on fast links */(function(v,c){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,m=c.saveData||/2g$/.test(c.effectiveType||'');if(!r||m||/^3g$/.test(c.effectiveType||'')||(c.downlink>0&&c.downlink<3))v.src=v.querySelector('source').getAttribute('src').replace(/\.mp4(?=\?|$)/,'-lite.mp4');if(m||r)return;v.preload='auto';v.load()})(document.getElementById('forceedit-home-preview'),navigator.connection||{})</script>
 </div>
