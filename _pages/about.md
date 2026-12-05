@@ -67,11 +67,11 @@ In my free time, I enjoy traveling ✈️, capturing moments through photography
 <div class="paper-box" data-sort="99999" id="paper-forceedit">
 <div class="paper-box-image">
 <div class="pv" data-pv>
-<video id="forceedit-home-preview" width="854" height="570" muted loop playsinline preload="none" aria-label="ForceEdit multi-turn image editing comparison: 30-turn portrait edits, 15-turn wildlife edits, and 10-turn Add &amp; Preserve on FLUX.2-klein, showing Vanilla drifting into neon over-saturation while ForceEdit stays crisp and photorealistic">
-<source src="images/web/forceedit-preview.mp4?v=1" type="video/mp4"/>
+<video id="forceedit-home-preview" width="854" height="570" muted loop playsinline preload="none" aria-label="ForceEdit 30-turn portrait comparison on FLUX.2-klein-4B: five cumulative edits with 25 keep turns and bottom prompt bar, comparing ForceEdit against Vanilla, Source conditioning, Emu Edit, VAE-LFA, and ConsLoRA">
+<source src="images/web/forceedit-preview.mp4?v=2" type="video/mp4"/>
 <a href="https://ming053l.github.io/ForceEdit/">View ForceEdit</a>
 </video>
-<picture><img class="pv-poster" src="images/web/forceedit-preview.webp?v=1" width="854" height="570" alt="" decoding="async" fetchpriority="high"/></picture>
+<picture><img class="pv-poster" src="images/web/forceedit-preview.webp?v=2" width="854" height="570" alt="" decoding="async" fetchpriority="high"/></picture>
 </div>
 <script>/* top preview: start the lite file buffering while the page is still parsing; same rules as previews.js, which later upgrades it to the full file on fast links */(function(v,c){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,m=c.saveData||/2g$/.test(c.effectiveType||'');if(!r||m||/^3g$/.test(c.effectiveType||'')||(c.downlink>0&&c.downlink<3))v.src=v.querySelector('source').getAttribute('src').replace(/\.mp4(?=\?|$)/,'-lite.mp4');if(m||r)return;v.preload='auto';v.load()})(document.getElementById('forceedit-home-preview'),navigator.connection||{})</script>
 </div>
