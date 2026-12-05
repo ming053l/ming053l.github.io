@@ -64,6 +64,31 @@ In my free time, I enjoy traveling ✈️, capturing moments through photography
 <h2 id="publications">Selected Publications</h2>
 
 <div id="pub-container">
+<div class="paper-box" data-sort="99999" id="paper-forceedit">
+<div class="paper-box-image">
+<div class="pv" data-pv>
+<video id="forceedit-home-preview" width="854" height="570" muted loop playsinline preload="none" aria-label="ForceEdit multi-turn image editing comparison: 30-turn portrait edits, 15-turn wildlife edits, and 10-turn Add &amp; Preserve on FLUX.2-klein, showing Vanilla drifting into neon over-saturation while ForceEdit stays crisp and photorealistic">
+<source src="images/web/forceedit-preview.mp4?v=1" type="video/mp4"/>
+<a href="https://ming053l.github.io/ForceEdit/">View ForceEdit</a>
+</video>
+<picture><img class="pv-poster" src="images/web/forceedit-preview.webp?v=1" width="854" height="570" alt="" decoding="async" fetchpriority="high"/></picture>
+</div>
+<script>/* top preview: start the lite file buffering while the page is still parsing; same rules as previews.js, which later upgrades it to the full file on fast links */(function(v,c){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,m=c.saveData||/2g$/.test(c.effectiveType||'');if(!r||m||/^3g$/.test(c.effectiveType||'')||(c.downlink>0&&c.downlink<3))v.src=v.querySelector('source').getAttribute('src').replace(/\.mp4(?=\?|$)/,'-lite.mp4');if(m||r)return;v.preload='auto';v.load()})(document.getElementById('forceedit-home-preview'),navigator.connection||{})</script>
+</div>
+<div class="paper-box-text">
+<div class="paper-venue">Preprint</div>
+<h4>ForceEdit: Decoupling Bias and State for Stable Multi-Turn Image Editing</h4>
+<p class="paper-authors"><strong>Chia-Ming Lee</strong>, <a href="https://mingching.github.io/" rel="noopener" target="_blank">Ming-Ching Chang</a>, <a href="https://scholar.google.com/citations?user=gMBvzGoAAAAJ&hl=en" rel="noopener" target="_blank">Xin Li</a>, <a href="https://yulunalexliu.github.io/" rel="noopener" target="_blank">Yu-Lun Liu</a>, <a href="https://cchsu.info/" rel="noopener" target="_blank">Chih-Chung Hsu</a></p>
+<p class="paper-summary">Stabilizes 15–30-turn sequential image editing across few-step rectified-flow architectures by separating operator-level color bias from state-level anchoring conflict. Few-shot Debiased Self-Forcing adapts a compact rank-16 LoRA on pixel-space re-encoded rollouts in under 1.5 GPU-hours with zero inference overhead, while Progressive Anchor Blending mixes an evolving anchor before denoising at zero extra token cost so deletions stay gone and global edits reset cleanly—cutting 15-turn LPIPS drift by 51–78% and lifting 10-turn Add &amp; Preserve PSNR by +12.7 dB at 1.02× vanilla latency.</p>
+<div class="links">
+<a aria-disabled="true" title="Coming soon" style="opacity:.55;pointer-events:none;cursor:default">Paper (coming soon)</a>
+<a aria-disabled="true" title="Coming soon" style="opacity:.55;pointer-events:none;cursor:default">arXiv (coming soon)</a>
+<a href="https://github.com/ming053l/ForceEdit" rel="noopener" target="_blank">GitHub</a>
+<a href="https://ming053l.github.io/ForceEdit/" rel="noopener" target="_blank">Project Page</a>
+</div>
+</div>
+</div>
+
 <div class="paper-box" data-sort="99999" id="paper-irismix">
 <div class="paper-box-image">
 <div class="pv" data-pv>
@@ -71,9 +96,8 @@ In my free time, I enjoy traveling ✈️, capturing moments through photography
 <source src="images/web/irismix-home.mp4?v=14" type="video/mp4"/>
 <a href="images/web/irismix-teaser.mp4?v=9">View the IrisMix video</a>
 </video>
-<picture><source srcset="images/web/irismix-home.avif?v=14" type="image/avif"/><img class="pv-poster" src="images/web/irismix-home.webp?v=14" width="854" height="480" alt="" decoding="async" fetchpriority="high"/></picture>
+<picture><source srcset="images/web/irismix-home.avif?v=14" type="image/avif"/><img class="pv-poster" src="images/web/irismix-home.webp?v=14" width="854" height="480" alt="" decoding="async" loading="lazy"/></picture>
 </div>
-<script>/* top preview: start the lite file buffering while the page is still parsing; same rules as previews.js, which later upgrades it to the full file on fast links */(function(v,c){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,m=c.saveData||/2g$/.test(c.effectiveType||'');if(!r||m||/^3g$/.test(c.effectiveType||'')||(c.downlink>0&&c.downlink<3))v.src=v.querySelector('source').getAttribute('src').replace(/\.mp4(?=\?|$)/,'-lite.mp4');if(m||r)return;v.preload='auto';v.load()})(document.getElementById('irismix-home-preview'),navigator.connection||{})</script>
 </div>
 <div class="paper-box-text">
 <div class="paper-venue">Preprint</div>
