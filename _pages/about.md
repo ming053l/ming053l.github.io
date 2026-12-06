@@ -77,7 +77,7 @@ In my free time, I enjoy traveling ✈️, capturing moments through photography
 </div>
 <div class="paper-box-text">
 <div class="paper-venue">Preprint</div>
-<h4>ForceEdit: Scaling Multi-Turn Image Editing to 1,000 Turns by Decoupling Bias and State</h4>
+<h4>ForceEdit: Scaling Multi-Turn Image Editing to 1,000 Turns</h4>
 <p class="paper-authors"><strong>Chia-Ming Lee</strong>, <a href="https://mingching.github.io/" rel="noopener" target="_blank">Ming-Ching Chang</a>, <a href="https://scholar.google.com/citations?user=gMBvzGoAAAAJ&hl=en" rel="noopener" target="_blank">Xin Li</a>, <a href="https://yulunalexliu.github.io/" rel="noopener" target="_blank">Yu-Lun Liu</a>, <a href="https://cchsu.info/" rel="noopener" target="_blank">Chih-Chung Hsu</a></p>
 <p class="paper-summary">Scales multi-turn image editing to 1,000 turns across latent, dual-encoder, and VAE-free rectified-flow editors by separating low-dimensional operator color bias from state-level anchoring conflict. Debiased Self-Forcing removes uniform teacher bias on pixel-space self-rollouts in under 1.5 GPU-hours with a mergeable rank-16 LoRA, while Progressive Anchor Blending replaces growing histories with a single evolving anchor at O(1) memory—cutting 15-turn LPIPS drift by 70–90% and lifting 10-turn Add &amp; Preserve PSNR by +13.0–15.9 dB at 5.4–22× the speed of rollout-tuned and video-prior baselines, enabling coherent 1,000-turn editing without video pretraining or growing caches.</p>
 <div class="links">
