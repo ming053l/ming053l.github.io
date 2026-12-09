@@ -67,11 +67,11 @@ In my free time, I enjoy traveling ✈️, capturing moments through photography
 <div class="paper-box" data-sort="99999" id="paper-forceedit">
 <div class="paper-box-image">
 <div class="pv" data-pv>
-<video id="forceedit-home-preview" width="854" height="480" muted loop playsinline preload="none" aria-label="ForceEdit multi-turn portrait comparisons across four curated scenes (Tram 30-turn, Street Dusk, Crosswalk, and Wooden Cafe), comparing Vanilla against ForceEdit">
-<source src="images/web/forceedit-preview.mp4?v=6" type="video/mp4"/>
+<video id="forceedit-home-preview" width="854" height="480" muted loop playsinline preload="none" aria-label="Side-by-side 1,000-turn active editing comparison on the chibi witch storytelling sequence (FLUX.2-klein-9B), comparing Vanilla against ForceEdit">
+<source src="images/web/forceedit-preview.mp4?v=7" type="video/mp4"/>
 <a href="https://ming053l.github.io/ForceEdit/">View ForceEdit</a>
 </video>
-<picture><img class="pv-poster" src="images/web/forceedit-preview.webp?v=6" width="854" height="480" alt="" decoding="async" fetchpriority="high"/></picture>
+<picture><img class="pv-poster" src="images/web/forceedit-preview.webp?v=7" width="854" height="480" alt="" decoding="async" fetchpriority="high"/></picture>
 </div>
 <script>/* top preview: start the lite file buffering while the page is still parsing; same rules as previews.js, which later upgrades it to the full file on fast links */(function(v,c){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,m=c.saveData||/2g$/.test(c.effectiveType||'');if(!r||m||/^3g$/.test(c.effectiveType||'')||(c.downlink>0&&c.downlink<3))v.src=v.querySelector('source').getAttribute('src').replace(/\.mp4(?=\?|$)/,'-lite.mp4');if(m||r)return;v.preload='auto';v.load()})(document.getElementById('forceedit-home-preview'),navigator.connection||{})</script>
 </div>
