@@ -81,11 +81,12 @@ In my free time, I enjoy traveling ✈️, capturing moments through photography
 <p class="paper-authors"><strong>Chia-Ming Lee</strong>, <a href="https://mingching.github.io/" rel="noopener" target="_blank">Ming-Ching Chang</a>, <a href="https://scholar.google.com/citations?user=gMBvzGoAAAAJ&hl=en" rel="noopener" target="_blank">Xin Li</a>, <a href="https://yulunalexliu.github.io/" rel="noopener" target="_blank">Yu-Lun Liu</a>, <a href="https://cchsu.info/" rel="noopener" target="_blank">Chih-Chung Hsu</a></p>
 <p class="paper-summary">ForceEdit keeps multi-turn image editing coherent across 1,000 turns by separating per-step drift from scene anchoring: lightweight self-rollout calibration removes compounding color and exposure bias in under 1.5 GPU-hours, while a single progressive anchor preserves untouched details, commits verified local edits, and resets cleanly on global changes. It plugs into 11 open-weight editors across four architecture families with negligible overhead, sustaining 1,000 consecutive active edits at constant memory without video pretraining or growing caches.</p>
 <div class="links">
-<a aria-disabled="true" title="Coming soon" style="opacity:.55;pointer-events:none;cursor:default">Paper (coming soon)</a>
-<a aria-disabled="true" title="Coming soon" style="opacity:.55;pointer-events:none;cursor:default">arXiv (coming soon)</a>
+<a href="https://arxiv.org/pdf/2612.16323" rel="noopener" target="_blank">Paper</a>
+<a href="https://arxiv.org/abs/2612.16323" rel="noopener" target="_blank">arXiv</a>
 <a href="https://github.com/ming053l/ForceEdit" rel="noopener" target="_blank">GitHub</a>
 <a href="https://ming053l.github.io/ForceEdit/" rel="noopener" target="_blank">Project Page</a>
-<a href="https://huggingface.co/ming0531/ForceEdit" rel="noopener" target="_blank">Hugging Face</a>
+<a href="https://huggingface.co/collections/ming0531/forceedit-6b1a75d1be8386b11617dc6f" rel="noopener" target="_blank">Hugging Face</a>
+<a href="https://huggingface.co/spaces/ming0531/ForceEdit" rel="noopener" target="_blank">Demo</a>
 </div>
 </div>
 </div>
