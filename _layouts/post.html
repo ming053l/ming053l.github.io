@@ -26,9 +26,9 @@ layout: default
       <button type="button" class="blog-cite__copy" onclick="var t=this.nextElementSibling.innerText;navigator.clipboard.writeText(t).then(()=>{this.textContent='{% if page.lang == "en" %}Copied{% else %}已複製{% endif %}';setTimeout(()=>{this.textContent='{% if page.lang == "en" %}Copy{% else %}複製{% endif %}'},1500)})">{% if page.lang == "en" %}Copy{% else %}複製{% endif %}</button>
 <pre><code>@misc{lee{{ page.date | date: "%Y" }}blog{{ key_slug }},
   author       = {Chia-Ming Lee},
-  title        = {{ "{" }}{{ page.title }}{{ "}" }},
-  year         = {{ "{" }}{{ page.date | date: "%Y" }}{{ "}" }},
-  howpublished = {\url{{ "{" }}{{ full_url }}{{ "}" }}},
+  title        = &#123;{{ page.title }}&#125;,
+  year         = &#123;{{ page.date | date: "%Y" }}&#125;,
+  howpublished = {\url&#123;{{ full_url }}&#125;},
   note         = {Blog post}
 }</code></pre>
     </div>
