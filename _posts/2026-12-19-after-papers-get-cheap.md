@@ -21,7 +21,7 @@ tags: [research, reflection]
 
 我趁著今天中午沒有下雨，騎車跑去吃離家裡有一點遠的拉麵。
 
-<p style="text-align:center"><img src="/images/blog/2026-12-19-ramen.jpg" alt="好吃的拉麵" loading="lazy" style="width:100%"></p>
+<p style="text-align:center"><img src="/images/blog/2026-12-19-ramen-wide.webp" alt="好吃的拉麵" loading="lazy" style="width:85%"></p>
 
 <p class="caption" markdown="1">圖一、好吃的[拉麵](https://share.google/lgCNiNSfYg0CpREyD)</p>
 
