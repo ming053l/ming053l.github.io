@@ -472,7 +472,7 @@
       selImg.style.width = w + '%'; placeHandle(); TIP.hidden = false; TIP.textContent = w + '%';
       TIP.style.left = HD.style.left; TIP.style.top = (parseFloat(HD.style.top) - 30) + 'px';
     }
-    function up() { HD.removeEventListener('pointermove', mv); HD.removeEventListener('pointerup', up); HD.removeEventListener('pointercancel', up); TIP.hidden = true; mark(); status('圖片寬度 ' + selImg.style.width); }
+    function up() { HD.removeEventListener('pointermove', mv); HD.removeEventListener('pointerup', up); HD.removeEventListener('pointercancel', up); TIP.hidden = true; mark(); status('圖片寬度 ' + selImg.style.width); requestAnimationFrame(placeHandle); setTimeout(placeHandle, 120); }
     HD.addEventListener('pointermove', mv); HD.addEventListener('pointerup', up); HD.addEventListener('pointercancel', up);
   });
   R.addEventListener('dragstart', function (e) {
