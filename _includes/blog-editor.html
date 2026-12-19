@@ -1,6 +1,6 @@
 <!-- In-page blog editor. Anyone can type; saving and uploading need the owner's GitHub token. -->
 <div class="be" id="be" data-mode="{{ include.mode }}" data-path="{{ include.path }}">
-  <button type="button" class="be-open" id="be-open">{% if include.mode == "edit" %}✎ 編輯這篇{% else %}✎ 寫新文章{% endif %}</button>
+  <button type="button" class="be-open" id="be-open">{% if include.mode == "edit" %}✎ 編輯{% else %}✎ 寫新文章{% endif %}</button>
   <div class="be-panel" id="be-panel" hidden>
     {% if include.mode != "edit" %}
     <label class="be-lab">開啟
@@ -153,7 +153,7 @@
     var body = { message: (current ? 'Edit post: ' : 'New post: ') + ($('be-title').value.trim() || path), content: b64e(serialize()), branch: BRANCH };
     if (current) body.sha = current.sha;
     gh(path, { method: 'PUT', body: JSON.stringify(body) }).then(function (j) {
-      current = { path: path, sha: j.content.sha, extra: (current && current.extra) || {} }; dirty = false;
+      current = { path: path, sha: j.content.sha, extra: (current && current.extra) || {} }; dirty = false; saved = true;
       if ($('be-pub').checked) { status('已儲存 ✓ 約 1 分鐘後重新整理即可看到：' + urlOf(path), 'ok'); }
       else { status('已儲存為草稿 ✓（不公開）', 'ok'); }
     }).catch(function (e) { if (e.code === 401) { token = null; try { localStorage.removeItem(KEY); } catch (x) {} needToken(save); } else status('儲存失敗：' + e.message, 'err'); })
@@ -194,6 +194,7 @@
 
 
 
+  var saved = false;
   /* ---------- toolbar ---------- */
   var T = $('be-body');
   function rep(s, e, text, ns, ne) {
@@ -313,7 +314,11 @@
   };
 
   $('be-open').onclick = function () {
-    var p = $('be-panel'); p.hidden = !p.hidden;
+    var p = $('be-panel');
+    if (!p.hidden && dirty && !confirm('還沒儲存，確定要結束編輯嗎？')) return;
+    p.hidden = !p.hidden; document.body.classList.toggle('be-editing', !p.hidden);
+    this.textContent = p.hidden ? (MODE === 'edit' ? '✎ 編輯' : '✎ 寫新文章') : '✕ 結束編輯';
+    if (p.hidden) { if (saved) location.reload(); window.scrollTo(0, 0); }
     if (!p.hidden && !loaded) { loaded = true; if (MODE === 'edit') openPath(PATH); else loadDrafts(); }
     if (!p.hidden) setTimeout(function () { (MODE === 'edit' ? (RICH ? R : $('be-body')) : $('be-title')).focus(); }, 50);
   };

@@ -4,7 +4,9 @@ title: "Blog"
 author_profile: false
 ---
 
-<h1 id="blog">Blog</h1>
+<div class="blog-post">
+<h1 id="blog" class="blog-post__title">Blog</h1>
+{% include blog-editor.html mode="new" %}
 
 <p class="blog-intro">Notes on research, the ideas that connect my work across fields, and things I learn along the way.</p>
 
@@ -22,5 +24,4 @@ author_profile: false
 {% endfor %}
 </ul>
 {% endif %}
-
-{% include blog-editor.html mode="new" %}
+</div>

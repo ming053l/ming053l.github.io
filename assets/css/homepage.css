@@ -163,3 +163,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .be-rich img { cursor: grab; }
 #main.no-sidebar { display: block; max-width: 760px; margin-left: auto; margin-right: auto; }
 #main.no-sidebar > .page { width: auto; float: none; padding: 0; margin: 0; }
+/* in-place editing: the editor takes the article's place */
+.blog-post { position: relative; }
+.be { margin: 0; border: 0; padding: 0; }
+.be-open { position: absolute; top: 0; right: 0; }
+.be-editing .blog-post__body, .be-editing .blog-meta, .be-editing .blog-post > .blog-post__title, .be-editing .blog-intro, .be-editing .blog-list, .be-editing .blog-empty { display: none !important; }
+.be-panel { margin-top: .6em; }
+.be-panel .be-title { font-size: 2em; font-weight: 800; letter-spacing: -.02em; border: 0; border-bottom: 1px dashed #d5dbe5; border-radius: 0; padding: 4px 0; }
+.be-panel #be-desc, .be-panel #be-tags { border: 0; border-bottom: 1px dashed #e2e5ea; border-radius: 0; padding: 4px 0; font-size: .9em; color: #555; }
+.be-panel .be-editor { border: 0; background: none; }
+.be-panel .be-tools { border: 1px solid #e2e5ea; border-radius: 8px; top: 0; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.be-panel .be-rich { max-height: none; overflow: visible; padding: 18px 0 30px; min-height: 360px; }
+.be-panel .be-bar { position: sticky; bottom: 0; z-index: 3; background: #fff; padding: 10px 0; border-top: 1px solid #eee; }
+.be-lab { flex-direction: row; align-items: center; gap: 8px; }
+.be-lab select { width: auto; flex: 1; }
