@@ -32,9 +32,9 @@ tags: [research, reflection]
 
 對我們來說，後者顯然更合理，也沒那麼苛刻。特別是在 agentic workflow 這麼普及的今天，我們可以用相對低的實驗成本，加上身為「碳基小模型」的有限智慧，試著預測未來該開什麼樣的桌子，才最符合自己的優勢。
 
-<p style="text-align:center"><img src="/images/blog/2026-12-19-mxu8yuq6bww.webp" alt="" loading="lazy" style="width:68%"></p>
+<p style="text-align:center"><img src="/images/blog/2026-12-19-mxu8yuq6bww.webp" alt="誰知道房間裡面，有沒有通往新世界的路呢" loading="lazy" style="width:68%"></p>
 
-<p style="text-align:center" markdown="1">圖一、誰知道房間裡面，有沒有通往新世界的路呢?</p>
+<p class="caption" markdown="1">圖一、誰知道房間裡面，有沒有通往新世界的路呢？</p>
 
 ## 現在與未來：一碗拉麵
 
