@@ -40,7 +40,7 @@
         <button type="button" data-cmd="attach" title="附加檔案（PDF 等）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button>
       </div>
       <div class="be-pop" id="be-pop" hidden></div>
-      <textarea id="be-body" placeholder="開始寫吧。可以直接貼上或拖曳圖片。"></textarea>
+      <textarea id="be-body" placeholder="開始寫吧。圖片直接複製貼上（Ctrl/⌘+V）或拖進來就好。"></textarea>
     </div>
     <div class="be-bar">
       <label><input type="checkbox" id="be-pub"> 公開</label>
@@ -170,14 +170,19 @@
   }
   function insert(text) { var t = $('be-body'); rep(t.selectionStart, t.selectionEnd, text); }
   function upload(file) {
+    var id = '［圖片上傳中…' + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 5) + '］';
+    insert('\n\n' + id + '\n\n');
+    function swap(text) { var i = T.value.indexOf(id); if (i < 0) return insert(text); var c = T.selectionStart; rep(i, i + id.length, text); var d = text.length - id.length; T.setSelectionRange(c > i ? c + d : c, c > i ? c + d : c); }
     needToken(function () {
       status('上傳圖片中…');
       shrink(file).then(function (o) {
-        var name = 'images/blog/' + today() + '-' + Date.now().toString(36) + '.' + o.ext;
-        return gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog image', content: o.data, branch: BRANCH }) }).then(function () { insert('\n\n' + imgHTML({ src: '/' + name, alt: '', w: 100, al: 'center' }) + '\n\n'); status('圖片已上傳 ✓（存檔後會出現在網站上）', 'ok'); });
-      }).catch(function (e) { status('圖片上傳失敗：' + e.message, 'err'); });
+        var name = 'images/blog/' + today() + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '.' + o.ext;
+        return gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog image', content: o.data, branch: BRANCH }) }).then(function () { swap(imgHTML({ src: '/' + name, alt: '', w: 100, al: 'center' })); status('圖片已上傳 ✓（記得按儲存）', 'ok'); });
+      }).catch(function (e) { swap(''); status('圖片上傳失敗：' + e.message, 'err'); });
     });
   }
+  function images(list) { return [].slice.call(list || []).filter(function (f) { return f && f.type && f.type.indexOf('image') === 0; }); }
+
 
 
   /* ---------- toolbar ---------- */
@@ -307,12 +312,12 @@
     if (this.value) openPath(this.value); else { current = null; fill({}); status(''); }
   };
   $('be-save').onclick = function () { needToken(save); };
-  $('be-file').onchange = function () { if (this.files[0]) upload(this.files[0]); this.value = ''; };
+  $('be-file').setAttribute('multiple', ''); $('be-file').onchange = function () { images(this.files).forEach(upload); this.value = ''; };
   $('be-prev').onclick = function () { var p = $('be-preview'); p.hidden = !p.hidden; this.textContent = p.hidden ? '預覽' : '關閉預覽'; render(); };
   ['be-title', 'be-desc', 'be-tags', 'be-pub', 'be-body'].forEach(function (id) { $(id).addEventListener('input', mark); });
-  $('be-body').addEventListener('paste', function (e) { var it = [].slice.call((e.clipboardData || {}).items || []).filter(function (i) { return i.type.indexOf('image') === 0; })[0]; if (it) { e.preventDefault(); upload(it.getAsFile()); } });
+  $('be-body').addEventListener('paste', function (e) { var cd = e.clipboardData || {}, fs = images(cd.files); if (!fs.length) fs = images([].slice.call(cd.items || []).filter(function (i) { return i.kind === 'file'; }).map(function (i) { return i.getAsFile(); })); if (fs.length) { e.preventDefault(); fs.forEach(upload); } });
   $('be-body').addEventListener('dragover', function (e) { e.preventDefault(); });
-  $('be-body').addEventListener('drop', function (e) { var f = e.dataTransfer.files[0]; if (f && f.type.indexOf('image') === 0) { e.preventDefault(); upload(f); } });
+  $('be-body').addEventListener('drop', function (e) { var fs = images(e.dataTransfer.files); if (fs.length) { e.preventDefault(); fs.forEach(upload); } });
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 's' && !$('be-panel').hidden) { e.preventDefault(); needToken(save); } });
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   if (/[?&]edit=1/.test(location.search)) $('be-open').click();
