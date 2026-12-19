@@ -200,3 +200,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .blog-cite__box pre { background: #f6f8fa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; font-size: .85em; line-height: 1.6; overflow-x: auto; margin: 0; }
 .blog-cite__copy { position: absolute; top: 8px; right: 8px; font-size: 12px; padding: 3px 10px; border: 1px solid #d5dbe5; border-radius: 6px; background: #fff; cursor: pointer; }
 .be-editing .blog-cite { display: none; }
+.blog-head { margin: .2em 0 1.4em; font-size: .9em; color: #6b7280; }
+.blog-head p { margin: .35em 0; }
+.blog-byline { color: #374151; }
+.blog-ai { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.blog-ai__label { margin-right: 4px; }
+.blog-ai__btn { display: inline-block; font: inherit; font-size: .92em; padding: 3px 10px; border: 1px solid #d5dbe5; border-radius: 999px; background: #fff; color: #0B3C8A !important; text-decoration: none !important; cursor: pointer; line-height: 1.5; }
+.blog-ai__btn:hover { background: #f1f5fb; border-color: #0B3C8A; }
+.blog-tags a, .blog-taglink { color: #0B3C8A; }
+.blog-filter { font-size: .9em; color: #4b5563; background: #f6f8fa; border-radius: 6px; padding: 6px 12px; }
+.blog-filter[hidden] { display: none; }
+.be-editing .blog-head { display: none; }

@@ -6,10 +6,20 @@ layout: default
 {% include blog-editor.html mode="edit" path=page.path %}
   {% if page.translation %}<p class="blog-lang">{% if page.lang == "en" %}<a href="{{ page.translation | relative_url }}">中文</a> · <strong>English</strong>{% else %}<strong>中文</strong> · <a href="{{ page.translation | relative_url }}">English</a>{% endif %}</p>{% endif %}
   <h1 class="blog-post__title">{{ page.title }}</h1>
-  <p class="blog-meta">
-    {{ page.date | date: "%B %-d, %Y" }}{% if page.last_modified_at %} · <span class="blog-edited">{% if page.lang == "en" %}Last edited{% else %}最後編輯{% endif %} {{ page.last_modified_at | date: "%Y-%m-%d %H:%M" }}</span>{% endif %}
-    {% if page.tags and page.tags.size > 0 %} · {% for t in page.tags %}<span class="blog-tag">{{ t }}</span>{% endfor %}{% endif %}
-  </p>
+  {% assign is_en = false %}{% if page.lang == "en" %}{% assign is_en = true %}{% endif %}
+  {% assign post_url = page.url | absolute_url %}
+  {% if is_en %}{% capture ai_prompt %}Please read Chia-Ming Lee's post "{{ page.title }}": {{ post_url }} and explain it in depth: its core argument, how the argument unfolds section by section, and its key concepts, quoting the original where appropriate. If you cannot open the link, say so directly instead of answering from memory.{% endcapture %}{% else %}{% capture ai_prompt %}請閱讀 Chia-Ming Lee 的文章〈{{ page.title }}〉：{{ post_url }} 並深入講解這篇文章：它的核心論點、論證如何逐節展開，以及其中的關鍵概念，並在合適的地方引用原文。如果你無法打開這個連結，請直接說明，不要憑記憶作答。{% endcapture %}{% endif %}
+  <div class="blog-head">
+    <p class="blog-byline">{% if is_en %}By Chia-Ming Lee{% else %}作者：Chia-Ming Lee{% endif %}</p>
+    <p class="blog-ai">
+      <span class="blog-ai__label">{% if is_en %}Read with AI{% else %}用 AI 閱讀{% endif %}</span>
+      <a class="blog-ai__btn" href="https://claude.ai/new?q={{ ai_prompt | strip | url_encode }}" target="_blank" rel="noopener">{% if is_en %}Open in Claude{% else %}在 Claude 開啟{% endif %}</a>
+      <a class="blog-ai__btn" href="https://chatgpt.com/?q={{ ai_prompt | strip | url_encode }}" target="_blank" rel="noopener">{% if is_en %}Open in ChatGPT{% else %}在 ChatGPT 開啟{% endif %}</a>
+      <button type="button" class="blog-ai__btn blog-ai__copy" data-prompt="{{ ai_prompt | strip | escape }}" onclick="var b=this;navigator.clipboard.writeText(b.dataset.prompt).then(function(){var t=b.textContent;b.textContent='{% if is_en %}Copied{% else %}已複製{% endif %}';setTimeout(function(){b.textContent=t},1500)})">{% if is_en %}Copy prompt{% else %}複製提示{% endif %}</button>
+    </p>
+    <p class="blog-meta">{% if is_en %}Created on{% else %}Created in{% endif %} {{ page.date | date: "%B %-d, %Y" }}{% if page.last_modified_at %} · <span class="blog-edited">{% if is_en %}Last edited{% else %}最後編輯{% endif %} {{ page.last_modified_at | date: "%Y-%m-%d %H:%M" }}</span>{% endif %}</p>
+    <p class="blog-tags"><a href="{{ '/blog/' | relative_url }}?year={{ page.date | date: '%Y' }}">{{ page.date | date: "%Y" }}</a>{% for t in page.tags %} · <a href="{{ '/blog/' | relative_url }}?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}</p>
+  </div>
   <div class="blog-post__body">
     {{ content }}
   </div>

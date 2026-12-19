@@ -14,16 +14,31 @@ author_profile: false
 {% if posts.size == 0 %}
 <p class="blog-empty">First post coming soon.</p>
 {% else %}
+<p class="blog-filter" id="blog-filter" hidden></p>
 <ul class="blog-list">
 {% for post in posts %}{% if post.lang == "en" %}{% continue %}{% endif %}
-  <li class="blog-item">
+  <li class="blog-item" data-year="{{ post.date | date: '%Y' }}" data-tags="{{ post.tags | join: ',' }}">
     {% assign en = nil %}{% if post.translation %}{% for p in site.posts %}{% if p.url == post.translation %}{% assign en = p %}{% endif %}{% endfor %}{% endif %}
     <a class="blog-item__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
     {% if en %}<a class="blog-item__title-en" href="{{ en.url | relative_url }}">{{ en.title }}</a>{% endif %}
-    <p class="blog-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.last_modified_at %} · <span class="blog-edited">最後編輯 {{ post.last_modified_at | date: "%Y-%m-%d %H:%M" }}</span>{% endif %}{% if post.tags and post.tags.size > 0 %} · {% for t in post.tags %}<span class="blog-tag">{{ t }}</span>{% endfor %}{% endif %}</p>
+    <p class="blog-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.last_modified_at %} · <span class="blog-edited">最後編輯 {{ post.last_modified_at | date: "%Y-%m-%d %H:%M" }}</span>{% endif %} · <a class="blog-taglink" href="?year={{ post.date | date: '%Y' }}">{{ post.date | date: "%Y" }}</a>{% for t in post.tags %} · <a class="blog-taglink" href="?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}</p>
     {% if post.description %}<p class="blog-item__excerpt">{{ post.description }}{% if en and en.description %} · {{ en.description }}{% endif %}</p>{% else %}<p class="blog-item__excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}
   </li>
 {% endfor %}
 </ul>
 {% endif %}
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), tag = q.get('tag'), year = q.get('year');
+  if (!tag && !year) return;
+  var n = 0;
+  [].forEach.call(document.querySelectorAll('.blog-item'), function (li) {
+    var ok = (!tag || (li.dataset.tags || '').split(',').indexOf(tag) >= 0) && (!year || li.dataset.year === year);
+    li.style.display = ok ? '' : 'none'; if (ok) n++;
+  });
+  var f = document.getElementById('blog-filter'); f.hidden = false;
+  f.innerHTML = '篩選：<strong></strong>（' + n + ' 篇） · <a href="' + location.pathname + '">顯示全部</a>';
+  f.querySelector('strong').textContent = tag || year;
+})();
+</script>
 </div>
