@@ -112,7 +112,27 @@
   }
   var twTimer; function tw() { clearTimeout(twTimer); twTimer = setTimeout(function () { var p = $('be-preview'); if (p.hidden || p.innerHTML.indexOf('twitter-tweet') < 0) return; if (window.twttr && twttr.widgets) return twttr.widgets.load(p); if (!document.getElementById('tw-js')) { var sc = document.createElement('script'); sc.id = 'tw-js'; sc.async = true; sc.src = 'https://platform.twitter.com/widgets.js'; document.head.appendChild(sc); } }, 800); }
   function render() { tw(); if (!$('be-preview').hidden && window.marked) $('be-preview').innerHTML = '<h1>' + $('be-title').value.replace(/</g, '&lt;') + '</h1>' + marked.parse((getBody() || '').replace(/(<p\b[^>]*?) markdown="1">(.*)<\/p>/g, function (_, a, b) { return a + '>' + marked.parseInline(b) + '</p>'; })); }
-  function mark() { dirty = true; status('尚未儲存'); render(); }
+  function mark() { dirty = true; status('尚未儲存（已自動暫存在這台裝置）'); render(); draftSave(); }
+  /* unsaved work is kept in this browser until it is saved to the site */
+  var dTimer;
+  function dkey(p) { return 'blog_draft:' + (p || (current ? current.path : 'new')); }
+  function draftSave() {
+    clearTimeout(dTimer);
+    dTimer = setTimeout(function () {
+      try { localStorage.setItem(dkey(), JSON.stringify({ t: Date.now(), title: $('be-title').value, desc: $('be-desc').value, tags: $('be-tags').value, pub: $('be-pub').checked, body: getBody() })); } catch (x) {}
+    }, 800);
+  }
+  function draftClear(p) { try { localStorage.removeItem(dkey(p)); } catch (x) {} }
+  function draftOffer() {
+    var d = null; try { d = JSON.parse(localStorage.getItem(dkey()) || 'null'); } catch (x) {}
+    if (!d) return;
+    if (d.body === getBody() && d.title === $('be-title').value) return draftClear();
+    if (confirm('找到 ' + new Date(d.t).toLocaleString() + ' 還沒儲存到網站的內容，要還原嗎？\n\n按「取消」會捨棄這份暫存。')) {
+      $('be-title').value = d.title || ''; $('be-desc').value = d.desc || ''; $('be-tags').value = d.tags || ''; $('be-pub').checked = !!d.pub;
+      setBody(d.body || ''); dirty = true; status('已還原上次沒儲存的內容，確認後記得按「儲存」', 'ok');
+    } else draftClear();
+  }
+  window.addEventListener('pagehide', function () { if (dirty) { clearTimeout(dTimer); try { localStorage.setItem(dkey(), JSON.stringify({ t: Date.now(), title: $('be-title').value, desc: $('be-desc').value, tags: $('be-tags').value, pub: $('be-pub').checked, body: getBody() })); } catch (x) {} } });
 
   function openPath(path) {
     status('載入中…');
@@ -153,7 +173,7 @@
     var body = { message: (current ? 'Edit post: ' : 'New post: ') + ($('be-title').value.trim() || path), content: b64e(serialize()), branch: BRANCH };
     if (current) body.sha = current.sha;
     gh(path, { method: 'PUT', body: JSON.stringify(body) }).then(function (j) {
-      current = { path: path, sha: j.content.sha, extra: (current && current.extra) || {} }; dirty = false; saved = true;
+      current = { path: path, sha: j.content.sha, extra: (current && current.extra) || {} }; dirty = false; saved = true; clearTimeout(dTimer); draftClear('new'); draftClear(path);
       if ($('be-pub').checked) { status('已儲存 ✓ 約 1 分鐘後重新整理即可看到：' + urlOf(path), 'ok'); }
       else { status('已儲存為草稿 ✓（不公開）', 'ok'); }
     }).catch(function (e) { if (e.code === 401) { token = null; try { localStorage.removeItem(KEY); } catch (x) {} needToken(save); } else status('儲存失敗：' + e.message, 'err'); })
@@ -319,12 +339,12 @@
     p.hidden = !p.hidden; document.body.classList.toggle('be-editing', !p.hidden);
     this.textContent = p.hidden ? (MODE === 'edit' ? '✎ 編輯' : '✎ 寫新文章') : '✕ 結束編輯';
     if (p.hidden) { if (saved) location.reload(); window.scrollTo(0, 0); }
-    if (!p.hidden && !loaded) { loaded = true; if (MODE === 'edit') openPath(PATH); else loadDrafts(); }
+    if (!p.hidden && !loaded) { loaded = true; if (MODE === 'edit') openPath(PATH).then(draftOffer); else loadDrafts().then(draftOffer); }
     if (!p.hidden) setTimeout(function () { (MODE === 'edit' ? (RICH ? R : $('be-body')) : $('be-title')).focus(); }, 50);
   };
   if ($('be-drafts')) $('be-drafts').onchange = function () {
     if (dirty && !confirm('目前內容尚未儲存，要放棄嗎？')) { this.value = current ? current.path : ''; return; }
-    if (this.value) openPath(this.value); else { current = null; fill({}); status(''); }
+    if (this.value) openPath(this.value).then(draftOffer); else { current = null; fill({}); status(''); draftOffer(); }
   };
   $('be-save').onclick = function () { needToken(save); };
   $('be-file').setAttribute('multiple', ''); $('be-file').onchange = function () { images(this.files).forEach(upload); this.value = ''; };
