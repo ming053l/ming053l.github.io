@@ -36,6 +36,7 @@
         <button type="button" data-cmd="callout" title="重點框"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" fill="currentColor" fill-opacity=".12"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg></button>
         <button type="button" data-cmd="foot" title="註腳"><b style="font-size:12px">x<sup>1</sup></b></button>
         <span class="be-sep"></span>
+        <button type="button" data-cmd="tweet" title="嵌入 X 貼文"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></button>
         <button type="button" data-cmd="attach" title="附加檔案（PDF 等）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button>
       </div>
       <div class="be-pop" id="be-pop" hidden></div>
@@ -105,7 +106,8 @@
     $('be-title').value = p.title || ''; $('be-desc').value = p.description || ''; $('be-tags').value = (p.tags || []).join(', ');
     $('be-pub').checked = !!p.published; $('be-body').value = p.body || ''; dirty = false; render();
   }
-  function render() { if (!$('be-preview').hidden && window.marked) $('be-preview').innerHTML = '<h1>' + $('be-title').value.replace(/</g, '&lt;') + '</h1>' + marked.parse(($('be-body').value || '').replace(/(<p style="text-align:(?:left|center|right)") markdown="1">(.*)<\/p>/g, function (_, a, b) { return a + '>' + marked.parseInline(b) + '</p>'; })); }
+  var twTimer; function tw() { clearTimeout(twTimer); twTimer = setTimeout(function () { var p = $('be-preview'); if (p.hidden || p.innerHTML.indexOf('twitter-tweet') < 0) return; if (window.twttr && twttr.widgets) return twttr.widgets.load(p); if (!document.getElementById('tw-js')) { var sc = document.createElement('script'); sc.id = 'tw-js'; sc.async = true; sc.src = 'https://platform.twitter.com/widgets.js'; document.head.appendChild(sc); } }, 800); }
+  function render() { tw(); if (!$('be-preview').hidden && window.marked) $('be-preview').innerHTML = '<h1>' + $('be-title').value.replace(/</g, '&lt;') + '</h1>' + marked.parse(($('be-body').value || '').replace(/(<p style="text-align:(?:left|center|right)") markdown="1">(.*)<\/p>/g, function (_, a, b) { return a + '>' + marked.parseInline(b) + '</p>'; })); }
   function mark() { dirty = true; status('尚未儲存'); render(); }
 
   function openPath(path) {
@@ -269,6 +271,12 @@
     table: function () { var t = '\n\n| 欄位一 | 欄位二 | 欄位三 |\n| --- | --- | --- |\n| 內容 | 內容 | 內容 |\n| 內容 | 內容 | 內容 |\n\n'; insert(t); },
     callout: function () { var s = T.selectionStart, e = T.selectionEnd, sel = T.value.slice(s, e) || '**這段的重點**\n\n- 第一點\n- 第二點', a = '\n\n<div class="callout" markdown="1">\n\n', t = a + sel + '\n\n</div>\n\n'; rep(s, e, t, s + a.length, s + a.length + sel.length); },
     foot: function () { var v = T.value, n = 1; while (v.indexOf('[^' + n + ']') >= 0) n++; var s = T.selectionEnd, mk = '[^' + n + ']', note = '\n\n[^' + n + ']: 註腳內容'; rep(s, s, mk); var end = T.value.length; rep(end, end, note, end + note.length - 4, end + note.length); },
+
+    tweet: function () {
+      var u = prompt('貼上 X 貼文網址', 'https://x.com/'); if (!u) return T.focus();
+      var m = u.match(/(?:x|twitter)\.com\/([^\/?#]+)\/status\/(\d+)/); if (!m) { status('看不懂這個網址，要像 https://x.com/帳號/status/數字', 'err'); return T.focus(); }
+      insert('\n\n<blockquote class="twitter-tweet" data-lang="zh-tw" data-dnt="true" data-align="center"><a href="https://twitter.com/' + m[1] + '/status/' + m[2] + '">@' + m[1] + ' 的貼文</a></blockquote>\n\n');
+    },
     up: function () { move(-1); }, down: function () { move(1); }
   };
   $('be-tools').addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });

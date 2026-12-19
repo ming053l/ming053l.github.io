@@ -11,5 +11,6 @@ layout: default
   <div class="blog-post__body">
     {{ content }}
   </div>
-  {% include blog-editor.html mode="edit" path=page.path %}
+  {% if content contains "twitter-tweet" %}<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>{% endif %}
+{% include blog-editor.html mode="edit" path=page.path %}
 </div>
