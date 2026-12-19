@@ -15,8 +15,8 @@ layout: default
     <p class="blog-byline">{% if is_en %}By Chia-Ming Lee{% else %}作者：Chia-Ming Lee{% endif %}</p>
     <p class="blog-ai">
       <span class="blog-ai__label">{% if is_en %}Read with AI{% else %}用 AI 閱讀{% endif %}</span>
+      <a class="blog-ai__btn blog-ai__btn--main" href="https://chatgpt.com/?q={{ ai_prompt | strip | url_encode }}" target="_blank" rel="noopener">{% if is_en %}Open in ChatGPT (recommended){% else %}在 ChatGPT 開啟（推薦）{% endif %}</a>
       <a class="blog-ai__btn" href="https://claude.ai/new?q={{ ai_prompt | strip | url_encode }}" target="_blank" rel="noopener">{% if is_en %}Open in Claude{% else %}在 Claude 開啟{% endif %}</a>
-      <a class="blog-ai__btn" href="https://chatgpt.com/?q={{ ai_prompt | strip | url_encode }}" target="_blank" rel="noopener">{% if is_en %}Open in ChatGPT{% else %}在 ChatGPT 開啟{% endif %}</a>
       <button type="button" class="blog-ai__btn blog-ai__copy" data-prompt="{{ ai_prompt | strip | escape }}" onclick="var b=this;navigator.clipboard.writeText(b.dataset.prompt).then(function(){var t=b.textContent;b.textContent='{% if is_en %}Copied{% else %}已複製{% endif %}';setTimeout(function(){b.textContent=t},1500)})">{% if is_en %}Copy prompt{% else %}複製提示{% endif %}</button>
     </p>
     <p class="blog-meta">{% if is_en %}Created on{% else %}Created in{% endif %} {{ page.date | date: "%B %-d, %Y" }}{% assign lm = page.last_modified_at %}{% if page.mirror and sib_tc %}{% assign lm = sib_tc.last_modified_at %}{% endif %}{% if lm %} · <span class="blog-edited">{% if is_en %}Last edited{% else %}最後編輯{% endif %} {{ lm | date: "%Y-%m-%d %H:%M" }}</span>{% endif %}</p>
