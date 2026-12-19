@@ -454,12 +454,12 @@
     var t = cd.getData ? cd.getData('text/plain') : ''; if (t) document.execCommand('insertText', false, t);
   });
   var ED = $('be-editor'), HD = document.createElement('div'), TIP = document.createElement('div'), LINE = document.createElement('div'), dragB = null, dropAt = null;
-  HD.className = 'be-handle'; HD.title = '拖曳調整大小'; TIP.className = 'be-tip'; LINE.className = 'be-line'; HD.hidden = TIP.hidden = LINE.hidden = true;
+  HD.className = 'be-handle'; HD.title = '拖曳調整大小'; HD.setAttribute('role', 'button'); HD.setAttribute('aria-label', '拖曳調整圖片大小'); TIP.className = 'be-tip'; LINE.className = 'be-line'; HD.hidden = TIP.hidden = LINE.hidden = true;
   ED.appendChild(HD); ED.appendChild(TIP); ED.appendChild(LINE);
   function placeHandle() {
     if (!selImg || !R.contains(selImg) || R.hidden) { HD.hidden = true; return; }
     var e = ED.getBoundingClientRect(), r = selImg.getBoundingClientRect(), rr = R.getBoundingClientRect(), left = alOf(block(selImg) || R) === 'right';
-    var y = Math.max(r.top + 8, Math.min(r.bottom, rr.bottom - 12));
+    var y = Math.max(Math.max(r.top, 0) + 8, Math.min(r.bottom, rr.bottom - 12, window.innerHeight - 24));
     HD.style.left = ((left ? r.left : r.right) - e.left - 8) + 'px'; HD.style.top = (y - e.top - 8) + 'px';
     HD.style.cursor = 'ew-resize'; HD.hidden = r.bottom < rr.top + 8 || r.top > rr.bottom - 8;
   }
