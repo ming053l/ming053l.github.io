@@ -56,7 +56,7 @@
     </div>
     <p class="be-status" id="be-status"></p>
     <div class="be-preview" id="be-preview" hidden></div>
-    <p class="be-hint"><span id="be-hint-img">圖片直接貼上；點一下圖片就能放大／縮小／對齊／上下移動</span>　·　Ctrl/⌘ + S 儲存　·　存檔後約 1 分鐘出現在網站上　·　<a href="#" id="be-forget">清除這台裝置的 token</a></p>
+    <p class="be-hint"><span id="be-hint-img">圖片直接貼上；點一下圖片，拖角落調大小、拖圖片換位置</span>　·　Ctrl/⌘ + S 儲存　·　存檔後約 1 分鐘出現在網站上　·　<a href="#" id="be-forget">清除這台裝置的 token</a></p>
   </div>
   <input type="file" id="be-file" accept="image/*" style="display:none"><input type="file" id="be-attach" style="display:none">
 </div>
@@ -162,17 +162,20 @@
 
   function shrink(file) {
     return new Promise(function (resolve) {
-      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { var r = new FileReader(); r.onload = function () { resolve({ data: r.result.split(',')[1], ext: (file.name.split('.').pop() || 'png').toLowerCase() }); }; r.readAsDataURL(file); return; }
+      if (!/^image\/(jpeg|png|webp|bmp)$/.test(file.type)) { var r = new FileReader(); r.onload = function () { resolve({ data: r.result.split(',')[1], ext: (file.name.split('.').pop() || 'png').toLowerCase(), kb: Math.round(file.size / 1024) }); }; r.readAsDataURL(file); return; }
       var img = new Image(), u = URL.createObjectURL(file);
       img.onload = function () {
-        var s = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
-        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
-        var png = file.type === 'image/png' && s === 1 && file.size < 600000;
-        resolve({ data: c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.85).split(',')[1], ext: png ? 'png' : 'jpg' });
+        var MAX = 1400, s = Math.min(1, MAX / img.width, 2000 / img.height), c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; if (file.type !== 'image/png') g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        var q = file.type === 'image/png' ? 0.86 : 0.8, d = c.toDataURL('image/webp', q), ext = 'webp';
+        if (d.indexOf('data:image/webp') !== 0) { if (file.type === 'image/png') g.globalCompositeOperation = 'destination-over', g.fillStyle = '#fff', g.fillRect(0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', 0.8); ext = 'jpg'; }
+        var data = d.split(',')[1]; resolve({ data: data, ext: ext, kb: Math.round(data.length * 0.75 / 1024) });
       };
       img.src = u;
     });
   }
+
   function insert(text) { var t = $('be-body'); rep(t.selectionStart, t.selectionEnd, text); }
   function upload(file) { return RICH ? richUpload(file) : uploadMd(file); }
   function uploadMd(file) {
@@ -183,7 +186,7 @@
       status('上傳圖片中…');
       shrink(file).then(function (o) {
         var name = 'images/blog/' + today() + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '.' + o.ext;
-        return gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog image', content: o.data, branch: BRANCH }) }).then(function () { swap(imgHTML({ src: '/' + name, alt: '', w: 100, al: 'center' })); status('圖片已上傳 ✓（記得按儲存）', 'ok'); });
+        return gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog image', content: o.data, branch: BRANCH }) }).then(function () { swap(imgHTML({ src: '/' + name, alt: '', w: 100, al: 'center' })); status('圖片已上傳 ✓ ' + o.kb + ' KB（記得按儲存）', 'ok'); });
       }).catch(function (e) { swap(''); status('圖片上傳失敗：' + e.message, 'err'); });
     });
   }
@@ -221,7 +224,7 @@
     }
     return null;
   }
-  function imgHTML(o) { return '<p style="text-align:' + o.al + '"><img src="' + o.src + '" alt="' + o.alt.replace(/"/g, '&quot;') + '" style="width:' + o.w + '%"></p>'; }
+  function imgHTML(o) { return '<p style="text-align:' + o.al + '"><img src="' + o.src + '" alt="' + o.alt.replace(/"/g, '&quot;') + '" loading="lazy" style="width:' + o.w + '%"></p>'; }
   var PAL = /^<p style="text-align:(left|center|right)" markdown="1">(.*)<\/p>$/;
   function align(al) {
     var r = lines(), o = parseImg(r.text);
@@ -372,19 +375,19 @@
   function keepSel() { var s = getSelection(); savedRange = s.rangeCount && R.contains(s.anchorNode) ? s.getRangeAt(0).cloneRange() : null; }
   function backSel() { R.focus(); var s = getSelection(); s.removeAllRanges(); if (savedRange) s.addRange(savedRange); else { var r = document.createRange(); r.selectNodeContents(R); r.collapse(false); s.addRange(r); } }
   function insertHtml(h) { var s = getSelection(); if (!s.rangeCount || !R.contains(s.anchorNode)) { savedRange = null; backSel(); } exec('insertHTML', h); }
-  function selectImg(im) { if (selImg) selImg.classList.remove('be-sel'); selImg = im; if (im) { im.classList.add('be-sel'); status('已選取圖片：可以放大／縮小、對齊、上下移動，或按 Delete 刪除'); } }
-  function ralign(a) { if (selImg) { var b = block(selImg); if (b) b.style.textAlign = a; mark(); return; } exec('justify' + a.charAt(0).toUpperCase() + a.slice(1)); }
+  function selectImg(im) { if (selImg) selImg.classList.remove('be-sel'); selImg = im; placeHandle(); if (im) { im.classList.add('be-sel'); status('已選取圖片：拖右下角的圓點調大小、拖圖片換位置，或按 Delete 刪除'); } }
+  function ralign(a) { if (selImg) { var b = block(selImg); if (b) b.style.textAlign = a; mark(); placeHandle(); return; } exec('justify' + a.charAt(0).toUpperCase() + a.slice(1)); }
   function rsize(d) {
     if (!selImg) return status('先點一下圖片，再按放大／縮小');
     var w = parseInt(selImg.style.width, 10) || 100, i = 0; while (i < SIZES.length - 1 && SIZES[i] < w) i++;
     var j = d > 0 ? (SIZES[i] > w ? i : i + 1) : i - 1; w = SIZES[Math.max(0, Math.min(SIZES.length - 1, j))];
-    selImg.style.width = w + '%'; mark(); status('圖片寬度 ' + w + '%');
+    selImg.style.width = w + '%'; mark(); placeHandle(); status('圖片寬度 ' + w + '%');
   }
   function rmove(d) {
     var b = caretBlock(); if (!b) return status('先點一下要移動的段落或圖片');
     var sib = d < 0 ? b.previousElementSibling : b.nextElementSibling; if (!sib) return;
     if (d < 0) R.insertBefore(b, sib); else R.insertBefore(sib, b);
-    b.scrollIntoView({ block: 'nearest' }); mark();
+    b.scrollIntoView({ block: 'nearest' }); mark(); placeHandle();
   }
   var RC = {
     bold: function () { exec('bold'); },
@@ -431,7 +434,7 @@
       shrink(file).then(function (o) {
         var name = 'images/blog/' + today() + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '.' + o.ext;
         return gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog image', content: o.data, branch: BRANCH }) }).then(function () {
-          var im = el(); if (im) { im.setAttribute('data-src', '/' + name); im.removeAttribute('data-up'); } mark(); status('圖片已上傳 ✓（記得按儲存）', 'ok');
+          var im = el(); if (im) { im.setAttribute('data-src', '/' + name); im.removeAttribute('data-up'); } mark(); status('圖片已上傳 ✓ ' + o.kb + ' KB（記得按儲存）', 'ok');
         });
       }).catch(function (e) { var im = el(); if (im) (soloImg(im.parentNode) ? im.parentNode : im).remove(); status('圖片上傳失敗：' + e.message, 'err'); });
     });
@@ -442,7 +445,7 @@
     if (selImg && !e.ctrlKey && !e.metaKey) selectImg(null);
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); RC.link(); }
   });
-  R.addEventListener('input', mark);
+  R.addEventListener('input', function () { mark(); placeHandle(); });
   R.addEventListener('paste', function (e) {
     var cd = e.clipboardData || {}, fs = images(cd.files);
     if (!fs.length) fs = images([].slice.call(cd.items || []).filter(function (i) { return i.kind === 'file'; }).map(function (i) { return i.getAsFile(); }));
@@ -450,8 +453,45 @@
     if (fs.length) return fs.forEach(upload);
     var t = cd.getData ? cd.getData('text/plain') : ''; if (t) document.execCommand('insertText', false, t);
   });
-  R.addEventListener('dragover', function (e) { e.preventDefault(); });
+  var ED = $('be-editor'), HD = document.createElement('div'), TIP = document.createElement('div'), LINE = document.createElement('div'), dragB = null, dropAt = null;
+  HD.className = 'be-handle'; HD.title = '拖曳調整大小'; TIP.className = 'be-tip'; LINE.className = 'be-line'; HD.hidden = TIP.hidden = LINE.hidden = true;
+  ED.appendChild(HD); ED.appendChild(TIP); ED.appendChild(LINE);
+  function placeHandle() {
+    if (!selImg || !R.contains(selImg) || R.hidden) { HD.hidden = true; return; }
+    var e = ED.getBoundingClientRect(), r = selImg.getBoundingClientRect(), rr = R.getBoundingClientRect(), left = alOf(block(selImg) || R) === 'right';
+    HD.style.left = ((left ? r.left : r.right) - e.left - 8) + 'px'; HD.style.top = (r.bottom - e.top - 8) + 'px';
+    HD.style.cursor = left ? 'nesw-resize' : 'nwse-resize'; HD.hidden = r.bottom < rr.top || r.bottom > rr.bottom;
+  }
+  R.addEventListener('scroll', placeHandle); window.addEventListener('resize', placeHandle); window.addEventListener('scroll', placeHandle, true);
+  HD.addEventListener('pointerdown', function (e) {
+    if (!selImg) return; e.preventDefault(); e.stopPropagation(); try { HD.setPointerCapture(e.pointerId); } catch (x) {}
+    var b = block(selImg) || selImg.parentNode, bw = b.clientWidth, sw = selImg.getBoundingClientRect().width, sx = e.clientX, a = alOf(b) || 'center', k = a === 'center' ? 2 : a === 'right' ? -1 : 1;
+    function mv(ev) {
+      var w = Math.max(10, Math.min(100, Math.round((sw + k * (ev.clientX - sx)) / bw * 100)));
+      selImg.style.width = w + '%'; placeHandle(); TIP.hidden = false; TIP.textContent = w + '%';
+      TIP.style.left = HD.style.left; TIP.style.top = (parseFloat(HD.style.top) - 30) + 'px';
+    }
+    function up() { HD.removeEventListener('pointermove', mv); HD.removeEventListener('pointerup', up); HD.removeEventListener('pointercancel', up); TIP.hidden = true; mark(); status('圖片寬度 ' + selImg.style.width); }
+    HD.addEventListener('pointermove', mv); HD.addEventListener('pointerup', up); HD.addEventListener('pointercancel', up);
+  });
+  R.addEventListener('dragstart', function (e) {
+    if (e.target.nodeName !== 'IMG') return; dragB = block(e.target); if (!dragB) return;
+    selectImg(e.target); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', ''); } catch (x) {}
+  });
+  R.addEventListener('dragend', function () { dragB = null; LINE.hidden = true; });
+  R.addEventListener('dragover', function (e) {
+    e.preventDefault(); if (!dragB) return; e.dataTransfer.dropEffect = 'move';
+    var t = block(document.elementFromPoint(e.clientX, e.clientY)); if (!t) return;
+    var r = t.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2, E = ED.getBoundingClientRect();
+    dropAt = { t: t, after: after }; LINE.hidden = false; LINE.style.left = (r.left - E.left) + 'px'; LINE.style.width = r.width + 'px'; LINE.style.top = ((after ? r.bottom : r.top) - E.top - 2) + 'px';
+  });
   R.addEventListener('drop', function (e) {
+    if (dragB) {
+      e.preventDefault(); LINE.hidden = true;
+      if (dropAt && dropAt.t !== dragB) { R.insertBefore(dragB, dropAt.after ? dropAt.t.nextSibling : dropAt.t); mark(); status('圖片已移動'); }
+      dragB = null; dropAt = null; setTimeout(placeHandle, 0); return;
+    }
+
     var fs = images(e.dataTransfer.files); if (!fs.length) return; e.preventDefault();
     if (document.caretRangeFromPoint) { var r = document.caretRangeFromPoint(e.clientX, e.clientY); if (r) { var s = getSelection(); s.removeAllRanges(); s.addRange(r); } }
     fs.forEach(upload);
@@ -460,7 +500,7 @@
     if (!window.TurndownService) return status('原始碼切換需要的程式沒有載入，請重新整理', 'err');
     if (RICH) { $('be-body').value = toMd(); RICH = false; } else { RICH = true; setRich($('be-body').value); }
     R.hidden = !RICH; $('be-body').hidden = RICH; this.textContent = RICH ? '原始碼' : '回到一般編輯';
-    $('be-hint-img').textContent = RICH ? '圖片直接貼上；點一下圖片就能放大／縮小／對齊／上下移動' : '原始碼模式：游標放在圖片那一行，再按放大／縮小／對齊';
+    $('be-hint-img').textContent = RICH ? '圖片直接貼上；點一下圖片，拖角落調大小、拖圖片換位置' : '原始碼模式：游標放在圖片那一行，再按放大／縮小／對齊';
     (RICH ? R : $('be-body')).focus();
   };
   if (RICH) { $('be-body').hidden = true; R.innerHTML = '<p><br></p>'; } else { R.hidden = true; $('be-src').hidden = true; }
