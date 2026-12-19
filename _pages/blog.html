@@ -17,9 +17,11 @@ author_profile: false
 <ul class="blog-list">
 {% for post in posts %}{% if post.lang == "en" %}{% continue %}{% endif %}
   <li class="blog-item">
+    {% assign en = nil %}{% if post.translation %}{% for p in site.posts %}{% if p.url == post.translation %}{% assign en = p %}{% endif %}{% endfor %}{% endif %}
     <a class="blog-item__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <p class="blog-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.translation %} · <a class="blog-en" href="{{ post.translation | relative_url }}">English</a>{% endif %}{% if post.last_modified_at %} · <span class="blog-edited">最後編輯 {{ post.last_modified_at | date: "%Y-%m-%d %H:%M" }}</span>{% endif %}{% if post.tags and post.tags.size > 0 %} · {% for t in post.tags %}<span class="blog-tag">{{ t }}</span>{% endfor %}{% endif %}</p>
-    {% if post.description %}<p class="blog-item__excerpt">{{ post.description }}</p>{% else %}<p class="blog-item__excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}
+    {% if en %}<a class="blog-item__title-en" href="{{ en.url | relative_url }}">{{ en.title }}</a>{% endif %}
+    <p class="blog-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.last_modified_at %} · <span class="blog-edited">最後編輯 {{ post.last_modified_at | date: "%Y-%m-%d %H:%M" }}</span>{% endif %}{% if post.tags and post.tags.size > 0 %} · {% for t in post.tags %}<span class="blog-tag">{{ t }}</span>{% endfor %}{% endif %}</p>
+    {% if post.description %}<p class="blog-item__excerpt">{{ post.description }}{% if en and en.description %} · {{ en.description }}{% endif %}</p>{% else %}<p class="blog-item__excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}
   </li>
 {% endfor %}
 </ul>

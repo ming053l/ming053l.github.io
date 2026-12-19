@@ -192,3 +192,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .blog-lang a { color: #0B3C8A; }
 .blog-lang strong { color: #1f2937; }
 .blog-en { font-size: .9em; }
+.blog-item__title-en { display: block; font-size: .95em; color: #5b6b80; text-decoration: none; margin-top: .15em; } .blog-item__title-en:hover { text-decoration: underline; }
