@@ -18,7 +18,7 @@ author_profile: false
 {% for post in posts %}
   <li class="blog-item">
     <a class="blog-item__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <p class="blog-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.tags and post.tags.size > 0 %} · {% for t in post.tags %}<span class="blog-tag">{{ t }}</span>{% endfor %}{% endif %}</p>
+    <p class="blog-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.last_modified_at %} · <span class="blog-edited">Last edited 最後編輯 {{ post.last_modified_at | date: "%Y-%m-%d %H:%M" }}</span>{% endif %}{% if post.tags and post.tags.size > 0 %} · {% for t in post.tags %}<span class="blog-tag">{{ t }}</span>{% endfor %}{% endif %}</p>
     {% if post.description %}<p class="blog-item__excerpt">{{ post.description }}</p>{% else %}<p class="blog-item__excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}
   </li>
 {% endfor %}

@@ -187,3 +187,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .blog-post__body strong { color: #0f172a; font-weight: 700; }
 .blog-post__body blockquote { font-size: .95em; line-height: 1.85; background: #f8fafc; border-left-color: #94a3b8; padding: .8em 1.1em; border-radius: 0 6px 6px 0; }
 @media (max-width: 767px) { .blog-post__body { font-size: 16px; line-height: 1.9; } }
+.blog-edited { color: #8a94a3; }
