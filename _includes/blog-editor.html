@@ -340,7 +340,7 @@
     td.escape = function (t) { return t; };
     if (window.turndownPluginGfm) td.use(turndownPluginGfm.tables);
     td.addRule('li', { filter: 'li', replacement: function (c, n) { c = c.replace(/^\n+/, '').replace(/\n+$/, '\n').replace(/\n(?=.)/g, '\n  '); var p = n.parentNode, pre = p.nodeName === 'OL' ? (parseInt(p.getAttribute('start') || 1, 10) + [].indexOf.call(p.children, n)) + '. ' : '- '; return pre + c + (n.nextSibling && !/\n$/.test(c) ? '\n' : ''); } });
-    td.addRule('tweet', { filter: function (n) { return n.nodeName === 'BLOCKQUOTE' && n.classList.contains('twitter-tweet'); }, replacement: function (c, n) { var k = n.cloneNode(true); k.removeAttribute('contenteditable'); return '\n\n' + k.outerHTML.replace(/\n/g, ' ') + '\n\n'; } });
+    td.addRule('tweet', { filter: function (n) { return n.nodeName === 'DIV' && n.classList.contains('be-tweet'); }, replacement: function (c, n) { return '\n\n' + decodeURIComponent(n.getAttribute('data-html')).replace(/\n/g, ' ') + '\n\n'; } });
     td.addRule('imgBlock', { filter: function (n) { return !!soloImg(n); }, replacement: function (c, n) { var im = soloImg(n); return '\n\n' + imgHTML({ src: im.getAttribute('data-src') || im.getAttribute('src'), alt: im.getAttribute('alt') || '', w: parseInt(im.style.width, 10) || 100, al: alOf(n) || 'center' }) + '\n\n'; } });
     td.addRule('caption', { filter: function (n) { return n.nodeName === 'P' && n.classList.contains('caption'); }, replacement: function (c) { return '\n\n<p class="caption">' + c.trim().replace(/\n+/g, ' ') + '</p>\n\n'; } });
     td.addRule('callout', { filter: function (n) { return n.nodeName === 'DIV' && n.classList.contains('callout'); }, replacement: function (c) { return '\n\n<div class="callout" markdown="1">\n\n' + c.trim() + '\n\n</div>\n\n'; } });
@@ -351,8 +351,12 @@
   function toHtml(md) { return marked.parse((md || '').replace(/\[\^/g, '&#91;^').replace(/(<p style="text-align:(?:left|center|right)") markdown="1">(.*)<\/p>/g, function (_, a, b) { return a + '>' + marked.parseInline(b) + '</p>'; })); }
   function setRich(md) {
     R.innerHTML = (md && md.trim()) ? toHtml(md) : '<p><br></p>';
-    [].forEach.call(R.querySelectorAll('blockquote.twitter-tweet'), function (b) { b.setAttribute('contenteditable', 'false'); });
+    [].forEach.call(R.querySelectorAll('blockquote.twitter-tweet'), function (b) { var a = b.querySelector('a[href*="/status/"]'); b.parentNode.replaceChild(tweetBox(b.outerHTML, a ? a.getAttribute('href') : ''), b); });
     selImg = null;
+  }
+  function tweetBox(html, href) {
+    var d = document.createElement('div'); d.className = 'be-tweet'; d.setAttribute('contenteditable', 'false'); d.setAttribute('data-html', encodeURIComponent(html));
+    d.innerHTML = '<b>𝕏</b> 嵌入的貼文（網站上會顯示成卡片）<br><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(href) + '</a>'; return d;
   }
   function toMd() {
     var k = R.cloneNode(true);
@@ -413,7 +417,8 @@
     tweet: function () {
       keepSel(); var u = prompt('貼上 X 貼文網址', 'https://x.com/'); backSel(); if (!u) return;
       var m = u.match(/(?:x|twitter)\.com\/([^\/?#]+)\/status\/(\d+)/); if (!m) return status('看不懂這個網址，要像 https://x.com/帳號/status/數字', 'err');
-      insertHtml('<blockquote class="twitter-tweet" contenteditable="false" data-lang="zh-tw" data-dnt="true" data-align="center"><a href="https://twitter.com/' + m[1] + '/status/' + m[2] + '">@' + m[1] + ' 的 X 貼文</a></blockquote><p><br></p>');
+      var href = 'https://twitter.com/' + m[1] + '/status/' + m[2];
+      insertHtml(tweetBox('<blockquote class="twitter-tweet" data-lang="zh-tw" data-dnt="true" data-align="center"><a href="' + href + '">@' + m[1] + ' 的 X 貼文</a></blockquote>', href).outerHTML + '<p><br></p>');
     }
   };
   function richUpload(file) {
