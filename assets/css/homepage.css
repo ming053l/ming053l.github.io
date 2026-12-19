@@ -150,3 +150,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .blog-post__body th, .be-preview th { background: #f6f7f9; }
 .blog-post__body blockquote, .be-preview blockquote { border-left: 3px solid #cbd2dc; margin: 1.2em 0; padding: 0.2em 1em; color: #555; }
 .blog-post__body .footnotes { font-size: 0.85em; color: #666; border-top: 1px solid #eee; margin-top: 2.5em; padding-top: 1em; }
+.be-rich { min-height: 420px; max-height: 78vh; overflow: auto; padding: 14px 20px; outline: none; line-height: 1.8; border-radius: 0 0 6px 6px; }
+.be-rich[hidden], .be-editor textarea[hidden], .be-bar button[hidden] { display: none; }
+.be-rich img { cursor: pointer; }
+.be-rich img.be-sel { outline: 3px solid #3b82f6; outline-offset: 2px; }
+.be-rich img[data-up] { opacity: .55; }
+.be-rich blockquote.twitter-tweet { border: 1px solid #e2e5ea; border-radius: 10px; padding: 10px 14px; background: #fafbfc; color: #555; }
+.be-rich blockquote.twitter-tweet::before { content: "𝕏 貼文（網站上會顯示成卡片）"; display: block; font-size: .8em; color: #999; }
