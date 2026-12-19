@@ -129,6 +129,14 @@ defaults:
     values:
       layout: default
       author_profile: true
+  # _posts (blog)
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author_profile: true
+      permalink: /blog/:year/:month/:title/
 
 
 # Sass/SCSS

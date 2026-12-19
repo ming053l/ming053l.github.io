@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<div class="blog-post">
+  <p class="blog-back"><a href="{{ '/blog/' | relative_url }}">&larr; All posts</a></p>
+  <h1 class="blog-post__title">{{ page.title }}</h1>
+  <p class="blog-meta">
+    {{ page.date | date: "%B %-d, %Y" }}
+    {% if page.tags and page.tags.size > 0 %} · {% for t in page.tags %}<span class="blog-tag">{{ t }}</span>{% endfor %}{% endif %}
+  </p>
+  <div class="blog-post__body">
+    {{ content }}
+  </div>
+</div>

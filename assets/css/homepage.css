@@ -84,3 +84,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 /* the full-resolution copy loads hidden on top of the lite one and fades in once it plays in step with it */
 #pub-container .pv video.pv-hd { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
 #pub-container .pv video.pv-hd.pv-hd-in { opacity: 1; }
+
+/* ---------- Blog ---------- */
+.blog-intro { color: #555; margin-bottom: 1.5em; }
+.blog-empty { color: #777; font-style: italic; }
+.blog-list { list-style: none; margin: 0; padding: 0; }
+.blog-item { padding: 1em 0; border-bottom: 1px solid #eee; }
+.blog-item__title { font-size: 1.15em; font-weight: 600; color: #0B3C8A; text-decoration: none; }
+.blog-item__title:hover { text-decoration: underline; }
+.blog-item__excerpt { margin: 0.3em 0 0; color: #444; }
+.blog-meta { font-size: 0.85em; color: #888; margin: 0.25em 0 0; }
+.blog-tag { display: inline-block; background: #EEF2F8; color: #0B3C8A; border-radius: 10px; padding: 0 8px; margin-right: 4px; font-size: 0.9em; }
+.blog-back a { font-size: 0.9em; color: #0B3C8A; text-decoration: none; }
+.blog-post__title { margin-bottom: 0.2em; }
+.blog-post__body { margin-top: 1.5em; line-height: 1.75; }
+.blog-post__body h2 { margin-top: 1.6em; }

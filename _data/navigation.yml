@@ -7,3 +7,5 @@ main:
     url: "/#publications"
   - title: "Awards"
     url: "/#awards"
+  - title: "Blog"
+    url: "/blog/"
