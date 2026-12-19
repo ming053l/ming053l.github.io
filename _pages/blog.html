@@ -16,9 +16,9 @@ author_profile: false
 {% else %}
 <p class="blog-filter" id="blog-filter" hidden></p>
 <ul class="blog-list">
-{% for post in posts %}{% if post.lang == "en" %}{% continue %}{% endif %}
+{% for post in posts %}{% if post.lang == "en" or post.lang == "zh-hans" %}{% continue %}{% endif %}
   <li class="blog-item" data-year="{{ post.date | date: '%Y' }}" data-tags="{{ post.tags | join: ',' }}">
-    {% assign en = nil %}{% if post.translation %}{% for p in site.posts %}{% if p.url == post.translation %}{% assign en = p %}{% endif %}{% endfor %}{% endif %}
+    {% assign en = nil %}{% assign sc = nil %}{% if post.ref %}{% for p in site.posts %}{% if p.ref == post.ref %}{% if p.lang == "en" %}{% assign en = p %}{% elsif p.lang == "zh-hans" %}{% assign sc = p %}{% endif %}{% endif %}{% endfor %}{% endif %}
     <a class="blog-item__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
     {% if en %}<a class="blog-item__title-en" href="{{ en.url | relative_url }}">{{ en.title }}</a>{% endif %}
     <p class="blog-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.last_modified_at %} · <span class="blog-edited">最後編輯 {{ post.last_modified_at | date: "%Y-%m-%d %H:%M" }}</span>{% endif %} · <a class="blog-taglink" href="?year={{ post.date | date: '%Y' }}">{{ post.date | date: "%Y" }}</a>{% for t in post.tags %} · <a class="blog-taglink" href="?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}</p>
