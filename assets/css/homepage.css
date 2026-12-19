@@ -103,3 +103,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .blog-edit { margin-top: 2.5em; font-size: 0.8em; }
 .blog-edit a { color: #aaa; text-decoration: none; }
 .blog-post__body img { max-width: 100%; border-radius: 8px; display: block; margin: 1.2em auto; }
+
+/* ---------- In-page blog editor ---------- */
+.be { margin-top: 3em; border-top: 1px solid #eee; padding-top: 1.2em; }
+.be-open { background: none; border: 1px solid #d5dbe5; color: #0B3C8A; border-radius: 6px; padding: 5px 14px; cursor: pointer; font-size: 0.9em; }
+.be-panel { margin-top: 1em; display: flex; flex-direction: column; gap: 10px; }
+.be-panel input, .be-panel select, .be-panel textarea { font: inherit; font-size: 0.95em; padding: 8px 10px; border: 1px solid #d5dbe5; border-radius: 6px; background: #fff; width: 100%; box-sizing: border-box; }
+.be-panel .be-title { font-size: 1.3em; font-weight: 700; }
+.be-panel textarea { min-height: 420px; line-height: 1.8; resize: vertical; }
+.be-lab { font-size: 0.85em; color: #666; display: flex; flex-direction: column; gap: 4px; }
+.be-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9em; }
+.be-bar label { display: flex; align-items: center; gap: 6px; }
+.be-bar input[type=checkbox] { width: auto; }
+.be-sp { flex: 1; }
+.be-bar button, .be-token button { font: inherit; font-size: 0.9em; border: 1px solid #d5dbe5; background: #fff; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+.be-panel .be-primary { background: #0B3C8A; border-color: #0B3C8A; color: #fff; font-weight: 600; }
+.be-token { display: flex; gap: 8px; }
+.be-token[hidden], .be-panel[hidden], .be-preview[hidden] { display: none; }
+.be-status { font-size: 0.85em; color: #666; margin: 0; min-height: 1.2em; word-break: break-all; }
+.be-status.ok { color: #15803d; } .be-status.err { color: #b91c1c; }
+.be-preview { border: 1px solid #eee; border-radius: 8px; padding: 12px 20px; line-height: 1.8; }
+.be-preview img { max-width: 100%; border-radius: 8px; }
+.be-hint { font-size: 0.75em; color: #999; margin: 0; }
+.be-hint a { color: #999; }

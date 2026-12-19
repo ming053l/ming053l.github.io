@@ -1,0 +1,172 @@
+<!-- In-page blog editor. Anyone can type; saving and uploading need the owner's GitHub token. -->
+<div class="be" id="be" data-mode="{{ include.mode }}" data-path="{{ include.path }}">
+  <button type="button" class="be-open" id="be-open">{% if include.mode == "edit" %}✎ 編輯這篇{% else %}✎ 寫新文章{% endif %}</button>
+  <div class="be-panel" id="be-panel" hidden>
+    {% if include.mode != "edit" %}
+    <label class="be-lab">開啟
+      <select id="be-drafts"><option value="">（新文章）</option></select>
+    </label>
+    {% endif %}
+    <input id="be-title" class="be-title" placeholder="標題">
+    <input id="be-desc" placeholder="一句話摘要（顯示在文章清單）">
+    <input id="be-tags" placeholder="標籤，用逗號分隔，例如 research, reflection">
+    <textarea id="be-body" placeholder="開始寫吧。可以直接貼上或拖曳圖片。"></textarea>
+    <div class="be-bar">
+      <label><input type="checkbox" id="be-pub"> 公開</label>
+      <span class="be-sp"></span>
+      <button type="button" id="be-img">插入圖片</button>
+      <button type="button" id="be-prev">預覽</button>
+      <button type="button" class="be-primary" id="be-save">儲存</button>
+    </div>
+    <div class="be-token" id="be-token" hidden>
+      <input id="be-token-in" type="password" placeholder="輸入 GitHub token 才能上傳與編輯" autocomplete="off">
+      <button type="button" class="be-primary" id="be-token-ok">確認</button>
+    </div>
+    <p class="be-status" id="be-status"></p>
+    <div class="be-preview" id="be-preview" hidden></div>
+    <p class="be-hint">Markdown：<code>## 小標</code>　<code>**粗體**</code>　<code>- 清單</code>　·　Ctrl/⌘ + S 儲存　·　存檔後約 1 分鐘出現在網站上　·　<a href="#" id="be-forget">清除這台裝置的 token</a></p>
+  </div>
+  <input type="file" id="be-file" accept="image/*" hidden>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+(function () {
+  var REPO = '{{ site.repository }}', BRANCH = 'main', API = 'https://api.github.com/repos/' + REPO + '/contents/';
+  var KEY = 'blog_gh_token';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('be'), MODE = root.dataset.mode, PATH = root.dataset.path;
+  var token = null, current = null, dirty = false, pending = null, loaded = false;
+  try { token = localStorage.getItem(KEY); } catch (e) {}
+
+  function status(m, c) { var s = $('be-status'); s.textContent = m || ''; s.className = 'be-status ' + (c || ''); }
+  function b64e(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function b64d(s) { return decodeURIComponent(escape(atob(s.replace(/\n/g, '')))); }
+  function today() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function slug(t) { return (t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function q(v) { return '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
+  function unq(v) { v = (v || '').trim(); if (/^".*"$/.test(v)) return v.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\'); if (/^'.*'$/.test(v)) return v.slice(1, -1); return v; }
+  function urlOf(path) { var m = path.match(/(\d{4})-(\d{2})-\d{2}-(.+)\.md$/); return m ? '{{ "/blog/" | relative_url }}' + m[1] + '/' + m[2] + '/' + m[3] + '/' : ''; }
+
+  function gh(path, opts) {
+    opts = opts || {}; var h = { 'Accept': 'application/vnd.github+json' };
+    if (token) h['Authorization'] = 'Bearer ' + token; opts.headers = h;
+    var url = API + path + (opts.method ? '' : '?ref=' + BRANCH + '&t=' + Date.now());
+    return fetch(url, opts).then(function (r) {
+      if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error(r.status + ' ' + (j.message || '')); e.code = r.status; throw e; });
+      return r.json();
+    });
+  }
+  function parse(text) {
+    var m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/), fm = {}, body = text;
+    if (m) { body = text.slice(m[0].length).replace(/^\r?\n/, ''); m[1].split(/\r?\n/).forEach(function (l) { var i = l.indexOf(':'); if (i > 0) fm[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }); }
+    return { title: unq(fm.title), description: unq(fm.description), tags: (fm.tags || '').replace(/^\[|\]$/g, '').split(',').map(unq).filter(Boolean), published: fm.published !== 'false', body: body, extra: fm };
+  }
+  function serialize() {
+    var L = ['---', 'title: ' + q($('be-title').value.trim() || 'Untitled')];
+    if ($('be-desc').value.trim()) L.push('description: ' + q($('be-desc').value.trim()));
+    var tags = $('be-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    if (tags.length) L.push('tags: [' + tags.join(', ') + ']');
+    var ex = (current && current.extra) || {};
+    Object.keys(ex).forEach(function (k) { if (['title', 'description', 'tags', 'published'].indexOf(k) < 0) L.push(k + ': ' + ex[k]); });
+    if (!$('be-pub').checked) L.push('published: false');
+    L.push('---', '');
+    return L.join('\n') + $('be-body').value.replace(/\s+$/, '') + '\n';
+  }
+  function fill(p) {
+    $('be-title').value = p.title || ''; $('be-desc').value = p.description || ''; $('be-tags').value = (p.tags || []).join(', ');
+    $('be-pub').checked = !!p.published; $('be-body').value = p.body || ''; dirty = false; render();
+  }
+  function render() { if (!$('be-preview').hidden && window.marked) $('be-preview').innerHTML = '<h1>' + $('be-title').value.replace(/</g, '&lt;') + '</h1>' + marked.parse($('be-body').value || ''); }
+  function mark() { dirty = true; status('尚未儲存'); render(); }
+
+  function openPath(path) {
+    status('載入中…');
+    return gh(path).then(function (j) { var p = parse(b64d(j.content)); current = { path: path, sha: j.sha, extra: p.extra }; fill(p); status(''); })
+      .catch(function (e) { status('載入失敗：' + e.message, 'err'); });
+  }
+  function loadDrafts() {
+    return gh('_posts').then(function (files) {
+      files = files.filter(function (f) { return /\.md$/.test(f.name); }).sort(function (a, b) { return b.name.localeCompare(a.name); });
+      return Promise.all(files.map(function (f) { return gh(f.path).then(function (j) { return { f: f, p: parse(b64d(j.content)) }; }); }));
+    }).then(function (items) {
+      var sel = $('be-drafts');
+      items.forEach(function (it) { var o = document.createElement('option'); o.value = it.f.path; o.textContent = (it.p.published ? '' : '［草稿］') + (it.p.title || it.f.name) + '　' + it.f.name.slice(0, 10); sel.appendChild(o); });
+    }).catch(function () {});
+  }
+
+  function needToken(action) {
+    if (token) return action();
+    pending = action; $('be-token').hidden = false; $('be-token-in').focus(); status('需要 token 才能上傳與編輯');
+  }
+  $('be-token-ok').onclick = function () {
+    var t = $('be-token-in').value.trim(); if (!t) return;
+    status('確認中…');
+    fetch('https://api.github.com/repos/' + REPO, { headers: { 'Authorization': 'Bearer ' + t } }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.permissions || !j.permissions.push) throw new Error('這把 token 不能寫入這個網站');
+      token = t; try { localStorage.setItem(KEY, t); } catch (e) {}
+      $('be-token-in').value = ''; $('be-token').hidden = true; status('');
+      var a = pending; pending = null; if (a) a();
+    }).catch(function (e) { status('token 無效：' + e.message, 'err'); });
+  };
+  $('be-token-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('be-token-ok').click(); });
+  $('be-forget').onclick = function (e) { e.preventDefault(); try { localStorage.removeItem(KEY); } catch (x) {} token = null; status('已清除這台裝置的 token', 'ok'); };
+
+  function save() {
+    var path = current ? current.path : '_posts/' + today() + '-' + (slug($('be-title').value) || 'post-' + Date.now().toString(36)) + '.md';
+    $('be-save').disabled = true; status('儲存中…');
+    var body = { message: (current ? 'Edit post: ' : 'New post: ') + ($('be-title').value.trim() || path), content: b64e(serialize()), branch: BRANCH };
+    if (current) body.sha = current.sha;
+    gh(path, { method: 'PUT', body: JSON.stringify(body) }).then(function (j) {
+      current = { path: path, sha: j.content.sha, extra: (current && current.extra) || {} }; dirty = false;
+      if ($('be-pub').checked) { status('已儲存 ✓ 約 1 分鐘後重新整理即可看到：' + urlOf(path), 'ok'); }
+      else { status('已儲存為草稿 ✓（不公開）', 'ok'); }
+    }).catch(function (e) { if (e.code === 401) { token = null; try { localStorage.removeItem(KEY); } catch (x) {} needToken(save); } else status('儲存失敗：' + e.message, 'err'); })
+      .then(function () { $('be-save').disabled = false; });
+  }
+
+  function shrink(file) {
+    return new Promise(function (resolve) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { var r = new FileReader(); r.onload = function () { resolve({ data: r.result.split(',')[1], ext: (file.name.split('.').pop() || 'png').toLowerCase() }); }; r.readAsDataURL(file); return; }
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        var png = file.type === 'image/png' && s === 1 && file.size < 600000;
+        resolve({ data: c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.85).split(',')[1], ext: png ? 'png' : 'jpg' });
+      };
+      img.src = u;
+    });
+  }
+  function insert(text) { var t = $('be-body'), s = t.selectionStart, e = t.selectionEnd; t.value = t.value.slice(0, s) + text + t.value.slice(e); t.selectionStart = t.selectionEnd = s + text.length; t.focus(); mark(); }
+  function upload(file) {
+    needToken(function () {
+      status('上傳圖片中…');
+      shrink(file).then(function (o) {
+        var name = 'images/blog/' + today() + '-' + Date.now().toString(36) + '.' + o.ext;
+        return gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog image', content: o.data, branch: BRANCH }) }).then(function () { insert('\n![](/' + name + ')\n'); status('圖片已上傳 ✓（存檔後會出現在網站上）', 'ok'); });
+      }).catch(function (e) { status('圖片上傳失敗：' + e.message, 'err'); });
+    });
+  }
+
+  $('be-open').onclick = function () {
+    var p = $('be-panel'); p.hidden = !p.hidden;
+    if (!p.hidden && !loaded) { loaded = true; if (MODE === 'edit') openPath(PATH); else loadDrafts(); }
+    if (!p.hidden) setTimeout(function () { (MODE === 'edit' ? $('be-body') : $('be-title')).focus(); }, 50);
+  };
+  if ($('be-drafts')) $('be-drafts').onchange = function () {
+    if (dirty && !confirm('目前內容尚未儲存，要放棄嗎？')) { this.value = current ? current.path : ''; return; }
+    if (this.value) openPath(this.value); else { current = null; fill({}); status(''); }
+  };
+  $('be-save').onclick = function () { needToken(save); };
+  $('be-img').onclick = function () { $('be-file').click(); };
+  $('be-file').onchange = function () { if (this.files[0]) upload(this.files[0]); this.value = ''; };
+  $('be-prev').onclick = function () { var p = $('be-preview'); p.hidden = !p.hidden; this.textContent = p.hidden ? '預覽' : '關閉預覽'; render(); };
+  ['be-title', 'be-desc', 'be-tags', 'be-pub', 'be-body'].forEach(function (id) { $(id).addEventListener('input', mark); });
+  $('be-body').addEventListener('paste', function (e) { var it = [].slice.call((e.clipboardData || {}).items || []).filter(function (i) { return i.type.indexOf('image') === 0; })[0]; if (it) { e.preventDefault(); upload(it.getAsFile()); } });
+  $('be-body').addEventListener('dragover', function (e) { e.preventDefault(); });
+  $('be-body').addEventListener('drop', function (e) { var f = e.dataTransfer.files[0]; if (f && f.type.indexOf('image') === 0) { e.preventDefault(); upload(f); } });
+  document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 's' && !$('be-panel').hidden) { e.preventDefault(); needToken(save); } });
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  if (/[?&]edit=1/.test(location.search)) $('be-open').click();
+})();
+</script>

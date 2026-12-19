@@ -11,5 +11,5 @@ layout: default
   <div class="blog-post__body">
     {{ content }}
   </div>
-  <p class="blog-edit"><a href="{{ '/blog/write/' | relative_url }}?post={{ page.path | uri_escape }}">✎ Edit this post</a></p>
+  {% include blog-editor.html mode="edit" path=page.path %}
 </div>
