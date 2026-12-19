@@ -212,3 +212,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .blog-filter[hidden] { display: none; }
 .be-editing .blog-head { display: none; }
 .blog-ai__btn--main { background: #0B3C8A; color: #fff !important; border-color: #0B3C8A; } .blog-ai__btn--main:hover { background: #0a3378; }
+.tweet-pair { display: flex; gap: 14px; align-items: flex-start; margin: 1.4em 0; }
+.tweet-pair > * { flex: 1 1 0; min-width: 0; margin: 0 !important; }
+.tweet-pair .twitter-tweet-rendered { width: 100% !important; }
+.be-rich .tweet-pair .be-tweet { margin: 0; max-width: none; }
+@media (max-width: 680px) { .tweet-pair { flex-direction: column; } }
