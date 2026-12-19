@@ -6,7 +6,7 @@ tags: [research, reflection]
 
 <p style="text-align:center"><img src="/images/blog/2026-12-19-ramen.jpg" alt="好吃的拉麵" loading="lazy" style="width:100%"></p>
 
-<p class="caption">圖一、好吃的<a href="https://share.google/lgCNiNSfYg0CpREyD">拉麵</a></p>
+<p class="caption" markdown="1">圖一、好吃的[拉麵](https://share.google/lgCNiNSfYg0CpREyD)</p>
 
 我之前其實沒有去吃過這家拉麵，但我看 FB 社團很多人都在推薦這家，所以對這家店印象蠻不錯的，所以就跑去吃了。我看到店內裝潢很好、老闆對於顧客的用餐體驗也非常照顧，師傅對拉麵的細節也非常講究，比方說麵煮好了需要拉平後再理順，之後摺疊起來，再一次放進碗裡，佐料擺放的位置……等等。
 
