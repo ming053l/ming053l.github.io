@@ -459,8 +459,9 @@
   function placeHandle() {
     if (!selImg || !R.contains(selImg) || R.hidden) { HD.hidden = true; return; }
     var e = ED.getBoundingClientRect(), r = selImg.getBoundingClientRect(), rr = R.getBoundingClientRect(), left = alOf(block(selImg) || R) === 'right';
-    HD.style.left = ((left ? r.left : r.right) - e.left - 8) + 'px'; HD.style.top = (r.bottom - e.top - 8) + 'px';
-    HD.style.cursor = left ? 'nesw-resize' : 'nwse-resize'; HD.hidden = r.bottom < rr.top || r.bottom > rr.bottom;
+    var y = Math.max(r.top + 8, Math.min(r.bottom, rr.bottom - 12));
+    HD.style.left = ((left ? r.left : r.right) - e.left - 8) + 'px'; HD.style.top = (y - e.top - 8) + 'px';
+    HD.style.cursor = 'ew-resize'; HD.hidden = r.bottom < rr.top + 8 || r.top > rr.bottom - 8;
   }
   R.addEventListener('scroll', placeHandle); window.addEventListener('resize', placeHandle); window.addEventListener('scroll', placeHandle, true);
   HD.addEventListener('pointerdown', function (e) {
