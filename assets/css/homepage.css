@@ -177,3 +177,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .be-panel .be-bar { position: sticky; bottom: 0; z-index: 3; background: #fff; padding: 10px 0; border-top: 1px solid #eee; }
 .be-lab { flex-direction: row; align-items: center; gap: 8px; }
 .be-lab select { width: auto; flex: 1; }
+/* blog reading comfort */
+.blog-post__body { font-size: 17px; line-height: 1.95; letter-spacing: .01em; color: #1f2937; }
+.blog-post__body p { margin: 0 0 1.15em; }
+.blog-post__body h2 { font-size: 1.45em; margin: 2.2em 0 .8em; padding-bottom: .3em; }
+.blog-post__body h3 { font-size: 1.15em; font-weight: 700; margin: 1.9em 0 .6em; color: #0f172a; }
+.blog-post__body ul, .blog-post__body ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.blog-post__body li { margin: .35em 0; }
+.blog-post__body strong { color: #0f172a; font-weight: 700; }
+.blog-post__body blockquote { font-size: .95em; line-height: 1.85; background: #f8fafc; border-left-color: #94a3b8; padding: .8em 1.1em; border-radius: 0 6px 6px 0; }
+@media (max-width: 767px) { .blog-post__body { font-size: 16px; line-height: 1.9; } }
