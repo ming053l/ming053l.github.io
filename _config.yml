@@ -135,7 +135,7 @@ defaults:
       type: posts
     values:
       layout: post
-      author_profile: true
+      author_profile: false
       permalink: /blog/:year/:month/:title/
 
 

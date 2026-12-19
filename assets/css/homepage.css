@@ -161,3 +161,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .be-tip { position: absolute; z-index: 5; background: #111827; color: #fff; font-size: 12px; padding: 2px 7px; border-radius: 4px; pointer-events: none; }
 .be-line { position: absolute; z-index: 4; height: 3px; background: #3b82f6; border-radius: 2px; pointer-events: none; }
 .be-rich img { cursor: grab; }
+#main.no-sidebar { display: block; max-width: 760px; margin-left: auto; margin-right: auto; }
+#main.no-sidebar > .page { width: auto; float: none; padding: 0; margin: 0; }
