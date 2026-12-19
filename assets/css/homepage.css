@@ -167,7 +167,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .blog-post { position: relative; }
 .be { margin: 0; border: 0; padding: 0; }
 .be-open { position: absolute; top: 0; right: 0; }
-.be-editing .blog-post__body, .be-editing .blog-meta, .be-editing .blog-post > .blog-post__title, .be-editing .blog-intro, .be-editing .blog-list, .be-editing .blog-empty { display: none !important; }
+.be-editing .blog-post > .blog-post__body, .be-editing .blog-post > .blog-meta, .be-editing .blog-post > .blog-post__title, .be-editing .blog-intro, .be-editing .blog-list, .be-editing .blog-empty { display: none !important; }
 .be-panel { margin-top: .6em; }
 .be-panel .be-title { font-size: 2em; font-weight: 800; letter-spacing: -.02em; border: 0; border-bottom: 1px dashed #d5dbe5; border-radius: 0; padding: 4px 0; }
 .be-panel #be-desc, .be-panel #be-tags { border: 0; border-bottom: 1px dashed #e2e5ea; border-radius: 0; padding: 4px 0; font-size: .9em; color: #555; }
