@@ -2,3 +2,17 @@
 
 {% include analytics.html %}
 {% include fetch_google_scholar_stats.html %}
+
+<script>
+/* Links to other websites open in a new tab; links within this homepage stay in the same tab. */
+(function () {
+  function fix(root) {
+    [].forEach.call((root || document).querySelectorAll('a[href]'), function (a) {
+      if (a.hasAttribute('target') || a.closest('[contenteditable="true"]')) return;
+      var h = a.getAttribute('href'); if (!h || h.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(h)) return;
+      try { var u = new URL(h, location.href); if (u.host && u.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; } } catch (e) {}
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { fix(); }); else fix();
+})();
+</script>
