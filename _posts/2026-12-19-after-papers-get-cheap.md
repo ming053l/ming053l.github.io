@@ -1,11 +1,10 @@
 ---
-title: "論文變便宜之後"
-description: "從一碗拉麵和「大上桌理論」想到的：當產出變得廉價，什麼還值得認真。"
+title: "編輯中"
 tags: [research, reflection]
 ---
 前幾天吃拉麵的時候，我一直在想一件事。
 
-![那碗讓我想了很多的拉麵](/images/blog/2026-12-19-ramen.jpg)
+<p style="text-align:center"><img src="/images/blog/2026-12-19-ramen.jpg" alt="那碗讓我想了很多的拉麵" loading="lazy" style="width:100%"></p>
 
 做拉麵的人這麼多，但還是不斷有人投入，而且一家比一家認真。他們計較每一份原料的比例，甚至連麵條上桌時怎麼擺都要講究。在本業上投入大量時間、精雕細琢，從中找到生存之道的人，從來就不只有做研究的人。
 
@@ -15,10 +14,9 @@ tags: [research, reflection]
 
 最近在 X 上讀到鸭基米德（[@persdre](https://x.com/persdre/status/2133911001183756727)）的一篇貼文，提出了一個「大上桌理論」。大意是：這個世界上有很多張桌子，頂會一張、大廠一張、資本一張。過去桌與桌之間是相通的，你知道做好眼前的事，就有機會上下一張桌。但現在桌子都還在，通道卻慢慢消失了。坐在桌上的人可以用桌上的資源不斷墊高門檻，於是大家都不想等了，用原文的話說：「有桌上桌，沒桌攢桌，上不了桌就另開一桌。」
 
-<blockquote class="twitter-tweet" data-lang="zh-tw" data-dnt="true" data-align="center"><p lang="zh" dir="ltr">我最近在思考一个理论，暂且称之为「大上桌理论」。</p>&mdash; 鸭基米德 (@persdre) <a href="https://twitter.com/persdre/status/2133911001183756727">December 18, 2026</a></blockquote>
+<blockquote class="twitter-tweet" data-lang="zh-tw" data-dnt="true" data-align="center"><p lang="zh" dir="ltr">我最近在思考一个理论，暂且称之为「大上桌理论」。</p>— 鸭基米德 (@persdre) <a href="https://twitter.com/persdre/status/2133911001183756727">December 18, 2026</a></blockquote>
 
 我對這篇貼文很有感。同樣的努力，在不同的時間點做了不同的選擇，結果可能差非常多。早三四年進場的前輩，吃到了深度學習崛起的紅利；晚了兩三年的我們，要坐上同一張桌子，難度完全不一樣。
-
 
 ## 但我們看到的，都是開桌成功的人
 
@@ -43,7 +41,6 @@ tags: [research, reflection]
 我現在覺得，一張桌子大概是：一個別人也在乎的問題，加上別人需要用的工具或資料，再加上一群願意圍過來的人。
 
 所謂的 reputation，可能不是你發了幾篇論文，而是有多少人的工作建立在你的工作上。所以比起猜大廠下一步想做什麼，我更想持續做出別人會拿去用的東西：資料集、benchmark、開源模型、可以直接打開來玩的 demo。
-
 
 ## 不是每張桌子都要是大桌
 
