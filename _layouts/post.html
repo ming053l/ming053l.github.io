@@ -13,5 +13,25 @@ layout: default
   <div class="blog-post__body">
     {{ content }}
   </div>
+  {% assign full_url = page.url | absolute_url %}{% assign key_slug = page.slug | replace: "-", "" %}
+  <section class="blog-cite">
+    {% if page.lang == "en" %}
+    <h2 class="blog-cite__title">Citing or sharing</h2>
+    <p>Feel free to cite or share this post. Please credit the author and link back to the original: <a href="{{ full_url }}">{{ full_url }}</a></p>
+    {% else %}
+    <h2 class="blog-cite__title">引用與轉發</h2>
+    <p>如果要引用或轉發，歡迎註明作者並附上原文連結：<a href="{{ full_url }}">{{ full_url }}</a></p>
+    {% endif %}
+    <div class="blog-cite__box">
+      <button type="button" class="blog-cite__copy" onclick="var t=this.nextElementSibling.innerText;navigator.clipboard.writeText(t).then(()=>{this.textContent='{% if page.lang == "en" %}Copied{% else %}已複製{% endif %}';setTimeout(()=>{this.textContent='{% if page.lang == "en" %}Copy{% else %}複製{% endif %}'},1500)})">{% if page.lang == "en" %}Copy{% else %}複製{% endif %}</button>
+<pre><code>@misc{lee{{ page.date | date: "%Y" }}blog{{ key_slug }},
+  author       = {Chia-Ming Lee},
+  title        = {{ "{" }}{{ page.title }}{{ "}" }},
+  year         = {{ "{" }}{{ page.date | date: "%Y" }}{{ "}" }},
+  howpublished = {\url{{ "{" }}{{ full_url }}{{ "}" }}},
+  note         = {Blog post}
+}</code></pre>
+    </div>
+  </section>
   {% if content contains "twitter-tweet" %}<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>{% endif %}
 </div>
