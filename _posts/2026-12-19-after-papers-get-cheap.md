@@ -17,7 +17,7 @@ tags: [research, reflection]
 
 <blockquote class="twitter-tweet" data-lang="zh-tw" data-dnt="true" data-align="center"><p lang="zh" dir="ltr">我最近在思考一个理论，暂且称之为「大上桌理论」。</p>&mdash; 鸭基米德 (@persdre) <a href="https://twitter.com/persdre/status/2133911001183756727">December 18, 2026</a></blockquote>
 
-我對這篇文章很有感。同樣的努力，在不同的時間點做了不同的選擇，結果可能差非常多。早三四年進場的前輩，吃到了深度學習崛起的紅利；晚了兩三年的我們，要坐上同一張桌子，難度完全不一樣。
+我對這篇貼文很有感。同樣的努力，在不同的時間點做了不同的選擇，結果可能差非常多。早三四年進場的前輩，吃到了深度學習崛起的紅利；晚了兩三年的我們，要坐上同一張桌子，難度完全不一樣。
 
 
 ## 但我們看到的，都是開桌成功的人
