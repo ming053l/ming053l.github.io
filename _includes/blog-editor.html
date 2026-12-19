@@ -79,7 +79,7 @@
   function slug(t) { return (t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function q(v) { return '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
   function unq(v) { v = (v || '').trim(); if (/^".*"$/.test(v)) return v.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\'); if (/^'.*'$/.test(v)) return v.slice(1, -1); return v; }
-  function urlOf(path) { var m = path.match(/(\d{4})-(\d{2})-\d{2}-(.+)\.md$/); return m ? '{{ "/blog/" | relative_url }}' + m[1] + '/' + m[2] + '/' + m[3] + '/' : ''; }
+  function urlOf(path) { var m = path.match(/\d{4}-\d{2}-\d{2}-(.+)\.md$/); return m ? location.origin + '{{ "/blog/" | relative_url }}' + m[1] + '/' : ''; }
 
   function gh(path, opts) {
     opts = opts || {}; var h = { 'Accept': 'application/vnd.github+json' };
@@ -142,6 +142,7 @@
   function loadDrafts() {
     return gh('_posts').then(function (files) {
       files = files.filter(function (f) { return /\.md$/.test(f.name); }).sort(function (a, b) { return b.name.localeCompare(a.name); });
+      nextNum = files.reduce(function (n, f) { var m = f.name.match(/^\d{4}-\d{2}-\d{2}-(\d+)\.md$/); return m ? Math.max(n, +m[1] + 1) : n; }, 1);
       return Promise.all(files.map(function (f) { return gh(f.path).then(function (j) { return { f: f, p: parse(b64d(j.content)) }; }); }));
     }).then(function (items) {
       var sel = $('be-drafts');
@@ -168,7 +169,7 @@
 
   function save() {
     if (RICH && R.querySelector('img[data-up]')) return status('圖片還在上傳，等它傳完再存', 'err');
-    var path = current ? current.path : '_posts/' + today() + '-' + (slug($('be-title').value) || 'post-' + Date.now().toString(36)) + '.md';
+    var path = current ? current.path : '_posts/' + today() + '-' + (nextNum || 'post-' + Date.now().toString(36)) + '.md';
     $('be-save').disabled = true; status('儲存中…');
     var body = { message: (current ? 'Edit post: ' : 'New post: ') + ($('be-title').value.trim() || path), content: b64e(serialize()), branch: BRANCH };
     if (current) body.sha = current.sha;
@@ -214,7 +215,7 @@
 
 
 
-  var saved = false;
+  var saved = false, nextNum = 0;
   /* ---------- toolbar ---------- */
   var T = $('be-body');
   function rep(s, e, text, ns, ne) {
