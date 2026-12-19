@@ -127,3 +127,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .be-hint { font-size: 0.75em; color: #999; margin: 0; }
 .be-hint a { color: #999; }
 .be-bar button, .be-token button { white-space: nowrap; flex: none; }
+.be-editor { position: relative; border: 1px solid #d5dbe5; border-radius: 6px; background: #fff; }
+.be-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 5px 6px; background: #f4f5f7; border-bottom: 1px solid #e2e5ea; border-radius: 6px 6px 0 0; position: sticky; top: 0; z-index: 2; }
+.be-tools button { width: 32px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; background: none; border-radius: 5px; color: #374151; cursor: pointer; padding: 0; font: inherit; }
+.be-tools button:hover { background: #fff; border-color: #d5dbe5; }
+.be-sep { width: 1px; height: 20px; background: #d5dbe5; margin: 0 5px; }
+.be-colorbtn { flex-direction: column; gap: 1px; }
+.be-colorbtn span { font-weight: 700; text-decoration: none; font-family: Georgia, serif; font-size: 15px; line-height: 1; }
+.be-colorbtn i { display: block; width: 16px; height: 3px; border-radius: 1px; background: linear-gradient(90deg, #f97316, #eab308); }
+.be-panel .be-editor textarea { border: 0; border-radius: 0 0 6px 6px; }
+.be-pop { position: absolute; z-index: 5; background: #fff; border: 1px solid #d5dbe5; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.12); padding: 6px; display: grid; grid-template-columns: repeat(7, 32px); gap: 3px; }
+.be-pop[hidden] { display: none; }
+.be-pop button { width: 32px; height: 32px; border: 0; border-radius: 6px; cursor: pointer; background: none; font-size: 18px; padding: 0; }
+.be-pop button:hover { background: #f1f3f6; }
+.be-pop .be-sw { width: 26px; height: 26px; margin: 3px; border-radius: 50%; }
+.be-pop .be-none { grid-column: span 4; width: auto; height: 28px; border-radius: 6px; font-size: 12px; background: #f1f3f6; color: #555; }
+.blog-post__body p[style*="text-align"] img, .be-preview p[style*="text-align"] img { display: inline-block; margin: 0; height: auto; vertical-align: top; }

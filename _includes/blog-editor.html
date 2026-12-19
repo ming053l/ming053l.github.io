@@ -10,11 +10,35 @@
     <input id="be-title" class="be-title" placeholder="標題">
     <input id="be-desc" placeholder="一句話摘要（顯示在文章清單）">
     <input id="be-tags" placeholder="標籤，用逗號分隔，例如 research, reflection">
-    <textarea id="be-body" placeholder="開始寫吧。可以直接貼上或拖曳圖片。"></textarea>
+    <div class="be-editor" id="be-editor">
+      <div class="be-tools" id="be-tools">
+        <button type="button" data-cmd="bold" title="粗體（Ctrl/⌘+B）"><b style="font-family:Georgia,serif;font-size:17px">B</b></button>
+        <button type="button" data-cmd="color" title="文字顏色" class="be-colorbtn"><span>A</span><i id="be-colorbar"></i></button>
+        <button type="button" data-cmd="h2" title="小標"><b>H</b></button>
+        <button type="button" data-cmd="list" title="清單"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+        <span class="be-sep"></span>
+        <button type="button" data-cmd="image" title="插入圖片（也可以直接貼上或拖進來）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></button>
+        <button type="button" data-cmd="link" title="連結（Ctrl/⌘+K）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+        <button type="button" data-cmd="quote" title="引用"><b style="font-family:Georgia,serif;font-size:20px;line-height:1">“</b></button>
+        <button type="button" data-cmd="code" title="程式碼"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg></button>
+        <button type="button" data-cmd="emoji" title="表情"><span style="font-size:17px">😀</span></button>
+        <span class="be-sep"></span>
+        <button type="button" data-cmd="left" title="靠左（段落或圖片）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg></button>
+        <button type="button" data-cmd="center" title="置中（段落或圖片）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="5" y1="18" x2="19" y2="18"/></svg></button>
+        <button type="button" data-cmd="right" title="靠右（段落或圖片）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg></button>
+        <button type="button" data-cmd="smaller" title="圖片縮小"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="20" y1="20" x2="16" y2="16"/></svg></button>
+        <button type="button" data-cmd="bigger" title="圖片放大"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="20" y1="20" x2="16" y2="16"/></svg></button>
+        <button type="button" data-cmd="up" title="整段上移"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 14 12 8 18 14"/></svg></button>
+        <button type="button" data-cmd="down" title="整段下移"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 10 12 16 18 10"/></svg></button>
+        <span class="be-sep"></span>
+        <button type="button" data-cmd="attach" title="附加檔案（PDF 等）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button>
+      </div>
+      <div class="be-pop" id="be-pop" hidden></div>
+      <textarea id="be-body" placeholder="開始寫吧。可以直接貼上或拖曳圖片。"></textarea>
+    </div>
     <div class="be-bar">
       <label><input type="checkbox" id="be-pub"> 公開</label>
       <span class="be-sp"></span>
-      <button type="button" id="be-img">插入圖片</button>
       <button type="button" id="be-prev">預覽</button>
       <button type="button" class="be-primary" id="be-save">儲存</button>
     </div>
@@ -24,9 +48,9 @@
     </div>
     <p class="be-status" id="be-status"></p>
     <div class="be-preview" id="be-preview" hidden></div>
-    <p class="be-hint">Markdown：<code>## 小標</code>　<code>**粗體**</code>　<code>- 清單</code>　·　Ctrl/⌘ + S 儲存　·　存檔後約 1 分鐘出現在網站上　·　<a href="#" id="be-forget">清除這台裝置的 token</a></p>
+    <p class="be-hint">圖片：游標放在圖片那一行，再按放大／縮小／對齊　·　Ctrl/⌘ + S 儲存　·　存檔後約 1 分鐘出現在網站上　·　<a href="#" id="be-forget">清除這台裝置的 token</a></p>
   </div>
-  <input type="file" id="be-file" accept="image/*" style="display:none">
+  <input type="file" id="be-file" accept="image/*" style="display:none"><input type="file" id="be-attach" style="display:none">
 </div>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
@@ -76,7 +100,7 @@
     $('be-title').value = p.title || ''; $('be-desc').value = p.description || ''; $('be-tags').value = (p.tags || []).join(', ');
     $('be-pub').checked = !!p.published; $('be-body').value = p.body || ''; dirty = false; render();
   }
-  function render() { if (!$('be-preview').hidden && window.marked) $('be-preview').innerHTML = '<h1>' + $('be-title').value.replace(/</g, '&lt;') + '</h1>' + marked.parse($('be-body').value || ''); }
+  function render() { if (!$('be-preview').hidden && window.marked) $('be-preview').innerHTML = '<h1>' + $('be-title').value.replace(/</g, '&lt;') + '</h1>' + marked.parse(($('be-body').value || '').replace(/(<p style="text-align:(?:left|center|right)") markdown="1">(.*)<\/p>/g, function (_, a, b) { return a + '>' + marked.parseInline(b) + '</p>'; })); }
   function mark() { dirty = true; status('尚未儲存'); render(); }
 
   function openPath(path) {
@@ -137,16 +161,123 @@
       img.src = u;
     });
   }
-  function insert(text) { var t = $('be-body'), s = t.selectionStart, e = t.selectionEnd; t.value = t.value.slice(0, s) + text + t.value.slice(e); t.selectionStart = t.selectionEnd = s + text.length; t.focus(); mark(); }
+  function insert(text) { var t = $('be-body'); rep(t.selectionStart, t.selectionEnd, text); }
   function upload(file) {
     needToken(function () {
       status('上傳圖片中…');
       shrink(file).then(function (o) {
         var name = 'images/blog/' + today() + '-' + Date.now().toString(36) + '.' + o.ext;
-        return gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog image', content: o.data, branch: BRANCH }) }).then(function () { insert('\n![](/' + name + ')\n'); status('圖片已上傳 ✓（存檔後會出現在網站上）', 'ok'); });
+        return gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog image', content: o.data, branch: BRANCH }) }).then(function () { insert('\n\n' + imgHTML({ src: '/' + name, alt: '', w: 100, al: 'center' }) + '\n\n'); status('圖片已上傳 ✓（存檔後會出現在網站上）', 'ok'); });
       }).catch(function (e) { status('圖片上傳失敗：' + e.message, 'err'); });
     });
   }
+
+
+  /* ---------- toolbar ---------- */
+  var T = $('be-body');
+  function rep(s, e, text, ns, ne) {
+    T.focus(); T.setSelectionRange(s, e);
+    var ok = false; try { ok = document.execCommand('insertText', false, text); } catch (x) {}
+    if (!ok || T.value.slice(s, s + text.length) !== text) T.value = T.value.slice(0, s) + text + T.value.slice(e);
+    if (ns == null) ns = s + text.length; if (ne == null) ne = ns;
+    T.setSelectionRange(ns, ne); mark();
+  }
+  function lines() { var v = T.value, s = v.lastIndexOf('\n', T.selectionStart - 1) + 1, e = v.indexOf('\n', T.selectionEnd); if (e < 0) e = v.length; return { s: s, e: e, text: v.slice(s, e) }; }
+  function wrap(a, b, ph) {
+    var s = T.selectionStart, e = T.selectionEnd, v = T.value, sel = v.slice(s, e);
+    if (sel.length >= a.length + b.length && sel.indexOf(a) === 0 && sel.slice(-b.length) === b) { var inner = sel.slice(a.length, sel.length - b.length); return rep(s, e, inner, s, s + inner.length); }
+    if (v.slice(s - a.length, s) === a && v.slice(e, e + b.length) === b) return rep(s - a.length, e + b.length, sel, s - a.length, s - a.length + sel.length);
+    sel = sel || ph; rep(s, e, a + sel + b, s + a.length, s + a.length + sel.length);
+  }
+  function prefix(p, re) {
+    var r = lines(), L = r.text.split('\n'), all = L.every(function (l) { return !l.trim() || re.test(l); });
+    var out = L.map(function (l) { return !l.trim() ? l : all ? l.replace(re, '') : p + l.replace(re, ''); }).join('\n');
+    rep(r.s, r.e, out, r.s, r.s + out.length);
+  }
+  function parseImg(line) {
+    line = line.trim(); var m = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/);
+    if (m) return { alt: m[1], src: m[2], w: 100, al: 'center' };
+    if (/^<p[^>]*>\s*<img\b[^>]*>\s*<\/p>$|^<img\b[^>]*>$/i.test(line)) {
+      var g = function (re) { var r = line.match(re); return r ? r[1] : ''; };
+      return { src: g(/src="([^"]*)"/), alt: g(/alt="([^"]*)"/), w: parseInt(g(/width:\s*(\d+)%/), 10) || 100, al: g(/text-align:\s*(left|center|right)/) || 'center' };
+    }
+    return null;
+  }
+  function imgHTML(o) { return '<p style="text-align:' + o.al + '"><img src="' + o.src + '" alt="' + o.alt.replace(/"/g, '&quot;') + '" style="width:' + o.w + '%"></p>'; }
+  var PAL = /^<p style="text-align:(left|center|right)" markdown="1">(.*)<\/p>$/;
+  function align(al) {
+    var r = lines(), o = parseImg(r.text);
+    if (o) { o.al = al; return rep(r.s, r.e, imgHTML(o)); }
+    if (!r.text.trim()) return status('先把游標放在要對齊的段落或圖片那一行');
+    var out = r.text.split('\n').map(function (l) { if (!l.trim()) return l; var m = l.match(PAL), inner = m ? m[2] : l; return al === 'left' ? inner : '<p style="text-align:' + al + '" markdown="1">' + inner + '</p>'; }).join('\n');
+    rep(r.s, r.e, out);
+  }
+  var SIZES = [20, 25, 33, 40, 50, 60, 75, 90, 100];
+  function resize(d) {
+    var r = lines(), o = parseImg(r.text);
+    if (!o) return status('把游標放在圖片那一行，再按放大／縮小');
+    var i = 0; while (i < SIZES.length - 1 && SIZES[i] < o.w) i++;
+    var j = d > 0 ? (SIZES[i] > o.w ? i : i + 1) : i - 1;
+    o.w = SIZES[Math.max(0, Math.min(SIZES.length - 1, j))]; rep(r.s, r.e, imgHTML(o)); status('圖片寬度 ' + o.w + '%');
+  }
+  function move(d) {
+    var v = T.value, P = [], re = /[^\n]+(?:\n[^\n]+)*/g, m, c = T.selectionStart, i = -1;
+    while ((m = re.exec(v))) P.push({ s: m.index, e: m.index + m[0].length });
+    P.forEach(function (p, k) { if (c >= p.s && c <= p.e) i = k; });
+    var j = i + d; if (i < 0 || j < 0 || j >= P.length) return;
+    var a = P[Math.min(i, j)], b = P[Math.max(i, j)], A = v.slice(a.s, a.e), B = v.slice(b.s, b.e), mid = v.slice(a.e, b.s);
+    var cur = d < 0 ? a.s : a.s + B.length + mid.length; rep(a.s, b.e, B + mid + A, cur, cur);
+  }
+  var pop = $('be-pop'), popFor = '';
+  function showPop(kind, btn, html) {
+    if (!pop.hidden && popFor === kind) { pop.hidden = true; return; }
+    popFor = kind; pop.innerHTML = html; pop.hidden = false; pop.style.left = btn.offsetLeft + 'px'; pop.style.top = (btn.offsetTop + btn.offsetHeight + 4) + 'px';
+  }
+  var EMO = '😀 😂 🥲 😅 😍 🤔 😮 😭 😤 🙏 👍 👏 💪 🔥 ✨ 🎉 💡 📌 ✅ ❌ 🍜 ☕ 📄 🧪 🚀 🌱 ❤️ 🫠'.split(' ');
+  var COL = ['#b91c1c', '#c2410c', '#a16207', '#15803d', '#0e7490', '#0B3C8A', '#7e22ce', '#6b7280'];
+  pop.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  pop.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return; var v = b.getAttribute('data-v'); pop.hidden = true;
+    if (popFor === 'emoji') return insert(v);
+    var s = T.selectionStart, en = T.selectionEnd, txt = T.value, sel = txt.slice(s, en);
+    var before = txt.slice(0, s).match(/<span style="color:[^"]*">$/), after = txt.slice(en, en + 7) === '</span>';
+    if (before && after) { var st = s - before[0].length; if (v === 'none') return rep(st, en + 7, sel, st, st + sel.length); var o = '<span style="color:' + v + '">'; return rep(st, en + 7, o + sel + '</span>', st + o.length, st + o.length + sel.length); }
+    if (v === 'none') { var cl = sel.replace(/<span style="color:[^"]*">|<\/span>/g, ''); return rep(s, en, cl, s, s + cl.length); }
+    $('be-colorbar').style.background = v; wrap('<span style="color:' + v + '">', '</span>', '文字');
+  });
+  document.addEventListener('mousedown', function (e) { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('[data-cmd=emoji],[data-cmd=color]')) pop.hidden = true; });
+  var CMD = {
+    bold: function () { wrap('**', '**', '粗體文字'); },
+    color: function (b) { showPop('color', b, COL.map(function (c) { return '<button type="button" data-v="' + c + '" class="be-sw" style="background:' + c + '"></button>'; }).join('') + '<button type="button" data-v="none" class="be-sw be-none">清除</button>'); },
+    h2: function () { prefix('## ', /^#{1,6}\s+/); },
+    list: function () { prefix('- ', /^[-*]\s+/); },
+    quote: function () { prefix('> ', /^>\s?/); },
+    code: function () { var sel = T.value.slice(T.selectionStart, T.selectionEnd); if (sel.indexOf('\n') >= 0) wrap('\n```\n', '\n```\n', ''); else wrap('`', '`', 'code'); },
+    link: function () { var u = prompt('連結網址', 'https://'); if (u && u !== 'https://') wrap('[', '](' + u + ')', '連結文字'); else T.focus(); },
+    emoji: function (b) { showPop('emoji', b, EMO.map(function (x) { return '<button type="button" data-v="' + x + '" class="be-em">' + x + '</button>'; }).join('')); },
+    image: function () { $('be-file').click(); },
+    attach: function () { $('be-attach').click(); },
+    left: function () { align('left'); }, center: function () { align('center'); }, right: function () { align('right'); },
+    smaller: function () { resize(-1); }, bigger: function () { resize(1); },
+    up: function () { move(-1); }, down: function () { move(1); }
+  };
+  $('be-tools').addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
+  $('be-tools').addEventListener('click', function (e) { var b = e.target.closest('[data-cmd]'); if (b && CMD[b.getAttribute('data-cmd')]) CMD[b.getAttribute('data-cmd')](b); });
+  T.addEventListener('keydown', function (e) { if (!(e.ctrlKey || e.metaKey)) return; var k = e.key.toLowerCase(); if (k === 'b') { e.preventDefault(); CMD.bold(); } else if (k === 'k') { e.preventDefault(); CMD.link(); } });
+  $('be-attach').onchange = function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    if (f.size > 20 * 1024 * 1024) return status('檔案太大（上限 20 MB）', 'err');
+    needToken(function () {
+      status('上傳檔案中…'); var r = new FileReader();
+      r.onload = function () {
+        var safe = f.name.replace(/[^\w.\-]+/g, '-'), name = 'files/blog/' + today() + '-' + Date.now().toString(36) + '-' + safe;
+        gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Blog attachment', content: r.result.split(',')[1], branch: BRANCH }) })
+          .then(function () { insert('[📎 ' + f.name + '](/' + name + ')'); status('檔案已上傳 ✓', 'ok'); })
+          .catch(function (e) { status('檔案上傳失敗：' + e.message, 'err'); });
+      };
+      r.readAsDataURL(f);
+    });
+  };
 
   $('be-open').onclick = function () {
     var p = $('be-panel'); p.hidden = !p.hidden;
@@ -158,7 +289,6 @@
     if (this.value) openPath(this.value); else { current = null; fill({}); status(''); }
   };
   $('be-save').onclick = function () { needToken(save); };
-  $('be-img').onclick = function () { $('be-file').click(); };
   $('be-file').onchange = function () { if (this.files[0]) upload(this.files[0]); this.value = ''; };
   $('be-prev').onclick = function () { var p = $('be-preview'); p.hidden = !p.hidden; this.textContent = p.hidden ? '預覽' : '關閉預覽'; render(); };
   ['be-title', 'be-desc', 'be-tags', 'be-pub', 'be-body'].forEach(function (id) { $(id).addEventListener('input', mark); });
