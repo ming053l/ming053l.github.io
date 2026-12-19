@@ -99,3 +99,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .blog-post__title { margin-bottom: 0.2em; }
 .blog-post__body { margin-top: 1.5em; line-height: 1.75; }
 .blog-post__body h2 { margin-top: 1.6em; }
+.blog-btn { display: inline-block; background: #0B3C8A; color: #fff !important; padding: 6px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+.blog-edit { margin-top: 2.5em; font-size: 0.8em; }
+.blog-edit a { color: #aaa; text-decoration: none; }
