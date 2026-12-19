@@ -126,3 +126,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0e7490; outline-offs
 .be-preview img { max-width: 100%; border-radius: 8px; }
 .be-hint { font-size: 0.75em; color: #999; margin: 0; }
 .be-hint a { color: #999; }
+.be-bar button, .be-token button { white-space: nowrap; flex: none; }
