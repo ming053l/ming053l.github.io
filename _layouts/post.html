@@ -25,7 +25,7 @@ layout: default
   <div class="blog-post__body">
     {% if page.mirror and sib_tc %}{{ sib_tc.content | markdownify }}{% else %}{{ content }}{% endif %}
   </div>
-  {% assign full_url = page.url | absolute_url %}{% assign cite_title = page.title %}{% if sib_en %}{% assign cite_title = sib_en.title %}{% endif %}
+  {% assign full_url = page.url | absolute_url %}{% assign key_src = page %}{% if sib_tc %}{% assign key_src = sib_tc %}{% endif %}{% assign key_slug = key_src.slug | replace: "-", "" %}{% assign cite_title = page.title %}{% if sib_en %}{% assign cite_title = sib_en.title %}{% endif %}
     <div class="blog-cite__box">
       <button type="button" class="blog-cite__copy" onclick="var t=this.nextElementSibling.innerText;navigator.clipboard.writeText(t).then(()=>{this.textContent='{% if page.lang == "en" %}Copied{% else %}已複製{% endif %}';setTimeout(()=>{this.textContent='{% if page.lang == "en" %}Copy{% else %}複製{% endif %}'},1500)})">{% if page.lang == "en" %}Copy{% else %}複製{% endif %}</button>
 <pre><code>@misc{lee{{ page.date | date: "%Y" }}blog{{ key_slug }},
